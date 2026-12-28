@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111713"><title>Habitloom — Habit Studio</title><style>*{box-sizing:border-box} :root{color-scheme:dark;--bg:#111713;--side:#161d18;--panel:#1b241d;--panel2:#202b22;--border:#303d32;--text:#edf2e9;--muted:#a3b0a1;--accent:#b9e66d;--accentText:#1a270e;--shadow:0 16px 36px #080c0929}body.light{color-scheme:light;--bg:#f2f5ed;--side:#e7ede1;--panel:#fff;--panel2:#e8efdf;--border:#cedac8;--text:#202c20;--muted:#566653;--accent:#a6d64d;--accentText:#19270e;--shadow:0 12px 30px #293b1910}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button{border:0;background:none} .shell{min-height:100vh;display:flex}.sidebar{width:235px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:30px 18px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:10px;font-size:27px;letter-spacing:-1.8px;font-weight:800;margin:0 8px 53px}.logo{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;background:var(--accent);color:var(--accentText);font-size:32px;line-height:1}.dot{color:var(--accent)}.side-label,.eyebrow{font-size:10px;font-weight:750;letter-spacing:1.65px;color:var(--muted)}.side-label{margin:0 12px 12px}.navitem{display:flex;align-items:center;gap:13px;width:100%;padding:12px 13px;border-radius:11px;text-align:left;color:var(--muted);font-weight:600;margin:3px 0}.navitem svg,.icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.navitem.active{background:#b9e62120;color:var(--accent)}.light .navitem.active{color:#365c0a}.navitem:hover,.iconbtn:hover,.secondary:hover{background:var(--panel2)}.side-bottom{margin-top:auto}.profile{border-top:1px solid var(--border);margin-top:20px;padding:19px 4px 0;display:flex;align-items:center;gap:10px}.avatar{background:var(--panel2);border:1px solid var(--border);width:37px;height:37px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--accent)}small{display:block;color:var(--muted);font-size:12px;margin-top:3px}main{min-width:0;flex:1}.top{height:69px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 42px}.crumb{color:var(--muted);font-size:13px}.crumb span{padding:0 10px;color:#667465}.crumb b{color:var(--text);font-weight:600}.topright{display:flex;align-items:center;gap:12px}.local{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.local i{width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px #b9e65544}.content{max-width:1450px;margin:auto;padding:35px 42px 50px}.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.2vw,46px);letter-spacing:-2px;line-height:1.12;font-weight:750}h2{font-size:23px;letter-spacing:-.8px}h3{font-size:16px;letter-spacing:-.3px}.sub{color:var(--muted);margin-top:7px;line-height:1.5}.primary,.secondary{border-radius:11px;padding:12px 17px;font-weight:700;white-space:nowrap}.primary{background:var(--accent);color:var(--accentText)}.primary:hover{filter:brightness(1.08)}.secondary,.iconbtn{border:1px solid var(--border);background:var(--panel)}.iconbtn{width:36px;height:36px;border-radius:10px;display:inline-grid;place-items:center;font-size:20px}.hero{background:linear-gradient(115deg,#293c23,#1d3022 67%,#253723);border:1px solid #42563b;border-radius:23px;min-height:188px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;padding:26px 30px;margin-bottom:28px;color:#edf2e9;box-shadow:var(--shadow)}.hero:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#b9e66d25 1px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(90deg,transparent 25%,black);pointer-events:none}.hero-copy,.ringwrap{position:relative}.hero .eyebrow{color:#c1d6a6}.hero h2{font-size:30px;letter-spacing:-1.3px;margin:9px 0 6px}.hero p{color:#c1cdb9;font-size:14px}.ringwrap{display:flex;align-items:center;gap:17px;margin-right:8px}.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#b9e66d var(--pct),#46543e 0)}.ringinner{width:89px;height:89px;background:#263823;border-radius:50%;display:grid;place-content:center;text-align:center}.ringinner b{font-size:27px;letter-spacing:-1.5px}.ringinner small{color:#c3d1b6;margin:0;font-size:10px}.ringtext{font-size:13px;color:#c3d1b6}.ringtext b{display:block;color:#edf2e9;font-size:17px;margin-bottom:3px}.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(255px,1fr);gap:22px;align-items:start}.panel{background:var(--panel);border:1px solid var(--border);border-radius:19px;padding:21px;box-shadow:var(--shadow)}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:17px}.panelhead h2{font-size:21px}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:20px}.day{border:1px solid transparent;border-radius:12px;padding:9px 2px;text-align:center;color:var(--muted);font-size:11px}.day b{display:block;color:var(--text);font-size:17px;margin-top:5px}.day.selected{background:var(--accent);color:var(--accentText)}.day.selected b{color:var(--accentText)}.day:not(.selected):hover{background:var(--panel2)}.day.today:not(.selected){border-color:var(--border)}.habitlist{display:grid;gap:10px}.habit{border:1px solid var(--border);border-radius:15px;padding:13px 13px;display:flex;align-items:center;gap:12px;background:var(--panel2);position:relative}.habiticon{width:43px;height:43px;flex-shrink:0;border-radius:13px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--tone) 19%,transparent)}.habitbody{flex:1;min-width:0}.habitname{font-weight:700;font-size:15px}.habitmeta{font-size:12px;color:var(--muted);margin-top:3px}.progress{height:4px;background:var(--border);border-radius:5px;margin-top:8px;max-width:180px;overflow:hidden}.progress i{height:100%;display:block;background:var(--tone);border-radius:5px}.step{width:34px;height:34px;border:1px solid color-mix(in srgb,var(--tone) 60%,transparent);color:var(--tone);border-radius:50%;font-size:20px;display:grid;place-items:center;flex-shrink:0}.step.done{background:var(--tone);color:#152015}.edit{color:var(--muted);font-size:18px;padding:4px}.stack{display:grid;gap:20px}.heat{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:16px 0 9px}.cell{aspect-ratio:1;border-radius:3px;background:var(--border)}.level1{background:#48643a}.level2{background:#71984b}.level3{background:#a0ce61}.level4{background:#c5f080}.legend{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:10px}.legend .cell{width:10px}.statrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--border)}.statrow:first-of-type{border:0}.statrow b{font-size:19px}.statlabel{color:var(--muted);font-size:13px}.insight{background:var(--panel2);border:1px solid var(--border);padding:14px;border-radius:13px;margin-top:14px;line-height:1.5;font-size:13px;color:var(--muted)}.insight b{color:var(--text)}.empty{color:var(--muted);padding:24px 0}.sectiongap{margin-top:24px}.full{max-width:950px}.goalform label,#fields label{display:block;color:var(--muted);font-size:13px;font-weight:600;margin:14px 0 6px}input,select{width:100%;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--text);padding:11px 12px}dialog{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:21px;width:min(440px,calc(100% - 28px));padding:23px;box-shadow:var(--shadow)}dialog::backdrop{background:#050a07aa}.modalhead,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}.actions{justify-content:flex-end;margin-top:22px}.danger{color:#ef8585}.hidden{display:none!important}#toast{position:fixed;bottom:22px;right:22px;background:var(--accent);color:var(--accentText);padding:11px 16px;border-radius:12px;font-weight:650;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}#toast.show{opacity:1}#mobileMenu{display:none}.range{font-size:12px;color:var(--muted);margin-top:5px}.habitsettings{display:flex;gap:8px;align-items:center}.linkbtn{color:var(--accent);font-weight:650;font-size:13px}.light .linkbtn{color:#436b14}.reportbar{height:12px;background:var(--border);border-radius:8px;overflow:hidden;margin:8px 0 16px}.reportbar i{display:block;height:100%;background:var(--tone);border-radius:8px}
+@media(min-width:1450px){.content{padding-top:42px}.hero{min-height:210px}.panel{padding:25px}.habit{padding:16px}}
+@media(max-width:1050px){.sidebar{width:195px;padding:24px 12px}.brand{font-size:23px}.content{padding:26px}.top{padding:0 26px}.grid{grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:14px}.panel{padding:16px}.ringtext{display:none}}
+@media(max-width:800px){.sidebar{display:none;position:fixed;z-index:3;top:60px;height:calc(100vh - 60px);width:230px;box-shadow:var(--shadow)}.sidebar.open{display:flex}.brand{margin-bottom:25px}#mobileMenu{display:inline-grid}.top{height:60px}.grid{grid-template-columns:1fr}.stack{grid-template-columns:1fr 1fr}.content{padding:22px 18px}.top{padding:0 18px}.hero{padding:20px;min-height:150px}.ring{width:80px;height:80px}.ringinner{width:63px;height:63px}.ringinner b{font-size:21px}.heading{align-items:flex-start}.hero h2{font-size:24px}}
+@media(max-width:520px){.stack{grid-template-columns:1fr}.heading .primary{padding:10px;font-size:13px}.local{display:none}.hero p{font-size:12px}.hero h2{font-size:21px}.ringwrap{margin:0}.hero{gap:9px}.habit{gap:8px;padding:10px}.habiticon{width:36px;height:36px}.panel{padding:14px}.week{gap:2px}}
+.namebtn{padding:0;text-align:left;font-weight:inherit}.namebtn:hover{text-decoration:underline}.sample{font-size:12px;color:var(--muted);margin:-10px 0 17px}.hero-art{position:absolute;right:155px;top:0;height:100%;width:260px;opacity:.26;pointer-events:none;display:flex;align-items:center}.hero-art svg{width:100%;height:100%}.hero-copy{z-index:1}.ringwrap{z-index:1}@media(max-width:1050px){.hero-art{right:105px;width:175px;opacity:.19}}@media(max-width:650px){.hero-art{display:none}}
+/* Mobile studio and palettes */
+body[data-palette="ocean"]{--bg:#0c1c25;--side:#10242f;--panel:#142d38;--panel2:#1a3743;--border:#2c4a56;--text:#e5f5fa;--muted:#9ebcc8;--accent:#68d9ed;--accentText:#102932}
+body[data-palette="plum"]{--bg:#1a1423;--side:#21192d;--panel:#2a2136;--panel2:#342a43;--border:#493b57;--text:#f4eafa;--muted:#bba8c9;--accent:#d1a5ff;--accentText:#2b173e}
+html{scroll-behavior:smooth;scroll-padding-top:75px}body{overscroll-behavior-y:contain}button{touch-action:manipulation}.top{background:var(--bg)}.profile{border-top:1px solid var(--border);border-radius:0;color:var(--text)}.profile:hover{color:var(--accent)}#mobileSettings,#bottomNav{display:none}.goalbar{display:flex;justify-content:flex-end;margin:-10px 0 18px}.goalgrid,.settingsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.goalcardtop,.goalnumbers,.chartlabels,.settingrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.goalcardtop{margin-bottom:14px}.goalnumbers{margin:18px 0 9px;font-size:13px;color:var(--muted)}.goalnumbers b{color:var(--text);font-size:21px}.goaltrack{height:8px;background:var(--border);border-radius:9px;overflow:hidden}.goaltrack i,.reportbar i,.progress i{display:block;background:var(--tone);height:100%;border-radius:inherit;transform-origin:left;animation:growbar .55s ease-out both}.goalinputs{display:flex;gap:10px}.goalinputs>div{flex:1;min-width:0}.palettegrid,.packgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.palette,.pack{border:1px solid var(--border);border-radius:13px;background:var(--panel2);padding:10px 6px;font-weight:650;font-size:12px}.palette span{display:flex;height:30px;border-radius:8px;align-items:center;padding:5px;margin-bottom:7px}.palette i{width:15px;height:15px;border-radius:50%}.palette.chosen,.pack.chosen,.timerpresets .chosen{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.settingrow{margin-top:20px;border-top:1px solid var(--border);padding-top:14px}.settingrow input,.checkline input{width:20px;height:20px;accent-color:var(--accent)}.checkline{display:flex!important;align-items:center;gap:8px}.focuspanel{max-width:550px;text-align:center;padding:35px}.timerface{font-size:clamp(64px,12vw,105px);font-variant-numeric:tabular-nums;font-weight:750;letter-spacing:-.07em;color:var(--accent);padding:20px 0}.timerpresets{display:flex;justify-content:center;gap:8px}.focuspanel .sub{font-size:13px}.trend{margin-bottom:20px;overflow:hidden}.trendvalue{font-weight:750;font-size:32px;letter-spacing:-1.5px}.trendvalue small{display:inline;font-size:12px;letter-spacing:0;font-weight:500;margin-left:5px}.trendchart{width:100%;height:auto;display:block;margin-top:10px}.chartline{stroke-dasharray:1;stroke-dashoffset:0;animation:drawline 1.15s cubic-bezier(.22,.7,.25,1) both}.chartarea{animation:fadein 1.2s ease both}.chartlabels{font-size:11px;color:var(--muted)}.ring{animation:ringin .65s ease-out both}.hero-art{animation:leafin 1s ease-out both}.panel,.hero{animation:risein .35s ease-out both}.day,.palette,.pack,.primary,.secondary,.navitem,.step{transition:background .18s,color .18s,border-color .18s,transform .18s}.primary:active,.step:active,.pack:active{transform:scale(.96)}.launch-splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg);color:var(--text);pointer-events:none;animation:splashout .95s ease both}.launch-splash span{font-size:28px;font-weight:800;letter-spacing:-1.8px}.welcomeLogo{display:grid;place-items:center;width:74px;height:74px;border-radius:24px;background:var(--accent);color:var(--accentText);font-size:65px;line-height:1;animation:logobloom .8s cubic-bezier(.2,.75,.25,1) both}
+#welcome{width:min(460px,calc(100% - 28px));padding:0;overflow:hidden;border-radius:25px}#welcome::backdrop,#accountDialog::backdrop{background:#080d0bcc;backdrop-filter:blur(7px)}.guidebody{padding:26px;text-align:center;animation:risein .3s ease both}.guidebody h1{font-size:34px;letter-spacing:-1.8px;margin:9px 0}.guidebody p{color:var(--muted);line-height:1.55;margin-bottom:19px}.wide{width:100%;margin-top:16px;min-height:47px}.welcomeart{height:150px;position:relative;display:grid;place-items:center;overflow:hidden;margin:-5px 0 14px;background:radial-gradient(ellipse at center,#b9e66d24,transparent 67%)}.welcomeart .welcomeLogo{z-index:1}.orbit{position:absolute;border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);border-radius:50%;animation:orbitin .9s ease both}.orbit1{width:130px;height:130px}.orbit2{width:192px;height:192px;animation-delay:.1s}.spark{position:absolute;color:var(--accent);animation:float 2s ease-in-out infinite}.s1{left:22%;top:23%}.s2{right:20%;bottom:21%;animation-delay:.5s}.guidefoot{display:flex;align-items:center;justify-content:space-between;margin-top:15px;min-height:26px}.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:10px;background:var(--border)}.dots i.on{width:18px;background:var(--accent)}.packgrid{grid-template-columns:repeat(2,1fr)}.pack{text-align:left;padding:12px;display:flex;flex-direction:column;gap:3px}.pack span{font-size:23px}.pack small{margin:0}.guidepalette{margin:18px 0}.guidepalette .palette{font-size:11px}.locked .shell{visibility:hidden}#accountDialog label{display:block;font-size:13px;color:var(--muted);margin:13px 0 6px}#accountError:empty{display:none}
+@keyframes growbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes drawline{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes fadein{from{opacity:0}to{opacity:1}}@keyframes risein{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@keyframes ringin{from{opacity:.3;transform:scale(.88)}to{opacity:1;transform:scale(1)}}@keyframes leafin{from{opacity:0;transform:translateX(-10px)}to{transform:translateX(0)}}@keyframes logobloom{from{opacity:0;transform:scale(.45) rotate(-60deg)}to{opacity:1;transform:scale(1) rotate(0)}}@keyframes splashout{0%,65%{opacity:1}100%{opacity:0}}@keyframes orbitin{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}@keyframes float{50%{transform:translateY(-5px);opacity:.6}}
+.reduce-motion *,.reduce-motion *::before,.reduce-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:800px){
+ .sidebar{display:none!important}.shell{display:block;min-height:100dvh}main{width:100%}.top{position:sticky;top:0;z-index:2;height:calc(58px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px)}.crumb{font-size:15px;font-weight:700}.crumb span{display:none}.crumb b:before{content:' / ';color:var(--muted);font-weight:400}.content{padding:21px 16px calc(90px + env(safe-area-inset-bottom,0px))}.local{display:none}#mobileMenu{display:none!important}#mobileSettings{display:inline-grid;width:38px;height:38px}#bottomNav{position:fixed;bottom:0;left:0;right:0;z-index:4;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 5px calc(7px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--side) 94%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--border)}#bottomNav button{display:grid;justify-items:center;gap:3px;padding:5px 0;color:var(--muted);font-size:10px;font-weight:650;border-radius:11px}#bottomNav button.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}#bottomNav .icon svg{width:21px;height:21px}.heading{margin-bottom:17px;align-items:center}.heading h1{font-size:30px;letter-spacing:-1.5px}.heading .sub{font-size:13px;margin-top:4px}.hero{margin-bottom:16px;min-height:135px;border-radius:19px}.grid,.goalgrid,.settingsgrid{grid-template-columns:1fr;gap:13px}.stack{grid-template-columns:1fr 1fr;gap:13px}.panel{border-radius:16px}.sample{margin:0 0 12px}.goalbar{margin:0 0 13px}.focuspanel{max-width:none}.actions button{min-height:42px}.habit{min-height:60px}
+}
+@media(max-width:520px){.stack{grid-template-columns:1fr}.heading h1{font-size:26px}.heading .primary{font-size:12px}.hero h2{font-size:21px}.hero p{font-size:12px}.guidebody{padding:20px}.guidebody h1{font-size:29px}.welcomeart{height:125px}.palettegrid{gap:6px}.palette{padding:7px 4px}.panelhead h2{font-size:19px}.trendvalue{font-size:26px}.habitsettings .iconbtn{width:32px;height:32px}.step{width:36px;height:36px}}
+
+.trendchart{max-height:220px}.chartslot{max-width:100%}
+#welcome{max-height:min(90dvh,760px);overflow:auto;overscroll-behavior:contain}.guideprogress{height:5px;border-radius:8px;background:var(--border);overflow:hidden;margin:0 0 18px}.guideprogress i{display:block;height:100%;background:var(--accent);border-radius:8px;transition:width .3s ease}.guidecount{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.answerlist{display:grid;gap:8px;text-align:left}.answer{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:13px;background:var(--panel2)}.answer span{font-size:23px}.answer b{flex:1;font-size:14px}.answer i{font-style:normal;color:var(--accent)}.answer.chosen{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}#guideVision{width:100%;resize:vertical;border:1px solid var(--border);border-radius:12px;background:var(--panel2);color:var(--text);font:inherit;padding:12px}
+.planstrip{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px 20px;margin:-10px 0 22px;animation:risein .35s ease both}.planstrip b{display:block;font-size:17px;margin:5px 0}.planstrip p{font-size:13px;color:var(--muted);line-height:1.4}.planstrip small{margin-top:5px}.planstrip .linkbtn{white-space:nowrap}@media(max-width:520px){.planstrip{padding:12px;align-items:flex-start}.planstrip .linkbtn{font-size:11px}}
+.homebanner{gap:24px;min-height:190px}.bannerintro{position:relative;z-index:1}.bannerintro h2{font-size:29px;margin:5px 0}.bannermetrics{display:flex;gap:26px;margin-top:14px}.bannermetrics div{display:grid;gap:1px}.bannermetrics b{font-size:23px;letter-spacing:-1px}.bannermetrics span,.bannerlabels{font-size:11px;color:#c3d1b6}.bannerchart{width:min(36%,270px);position:relative;z-index:1}.bannerchart svg{display:block;width:100%;height:auto;margin:8px 0 2px}.bannerlabels{display:flex;justify-content:space-between}.reminderlabel{display:block;margin:14px 0 6px;font-size:13px;color:var(--muted)}.reminderactions{flex-wrap:wrap;justify-content:flex-start;margin-top:12px}.reminderactions button:disabled{opacity:.6}.homebanner:before{opacity:.6}
+@media(max-width:520px){.homebanner{display:grid;grid-template-columns:1fr 105px;gap:10px;min-height:145px;padding:16px}.bannerintro h2{font-size:21px}.bannerintro p{font-size:12px}.bannermetrics{gap:12px;margin-top:9px}.bannermetrics b{font-size:18px}.bannermetrics span,.bannerlabels,.bannerchart .eyebrow{font-size:9px}.bannerchart{width:100%}.bannerchart svg{margin:5px 0}.homebanner .eyebrow{letter-spacing:1px}.homebanner .bannerintro .eyebrow{font-size:9px}}
+</style></head>
+<body><div class="shell"><aside class="sidebar"><div class="brand"><span class="logo">✳</span><span>habitloom<span class="dot">.</span></span></div><div class="side-label">WORKSPACE</div><nav id="nav"></nav><div class="side-bottom"><div class="side-label">PREFERENCES</div><button class="navitem" id="settingsBtn" data-page="Settings"></button><button class="navitem" id="themeBtn"></button><button class="navitem" id="dataBtn"></button><button class="profile" id="profileBtn" style="width:100%;text-align:left"><span class="avatar">Y</span><div><b>Your workspace</b><small>Private · Local data</small></div></button></div></aside>
+<main><header class="top"><div class="crumb">Workspace <span>/</span> <b id="crumb">Overview</b></div><div class="topright"><span class="local"><i></i> Saved locally</span><button class="iconbtn" id="mobileSettings" data-page="Settings" aria-label="Settings">⚙</button><button class="iconbtn" id="mobileMenu" aria-label="Toggle navigation">☰</button></div></header><div class="content" id="content"></div></main></div>
+<dialog id="modal"><form id="form"><div class="modalhead"><h2 id="modalTitle">New habit</h2><button type="button" class="iconbtn" id="closeModal" aria-label="Close">×</button></div><div id="fields"></div><div class="actions"><button type="button" class="secondary" id="cancel">Cancel</button><button class="primary" type="submit" id="save">Save habit</button></div></form></dialog><div id="toast" role="status"></div><nav id="bottomNav" aria-label="Main navigation"></nav><script>const $=s=>document.querySelector(s);
+const paths={Overview:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',Habits:'<path d="M9 6h12M9 12h12M9 18h12M3 6l1 1 3-3M3 12l1 1 3-3M3 18l1 1 3-3"/>',Insights:'<path d="M4 20V4M4 20h17M8 16v-5M13 16V7M18 16V4"/>',Journal:'<rect x="5" y="3" width="15" height="18" rx="3"/><path d="M9 3v18M12 8h5M12 12h5"/>',theme:'<path d="M20 14A8 8 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/>',data:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>'};
+const icon=k=>'<span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true">'+paths[k]+'</svg></span>';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const parse=k=>new Date(k+'T12:00:00');
+const shift=(k,n)=>{let d=parse(k);d.setDate(d.getDate()+n);return dateKey(d)};
+const today=()=>dateKey(new Date());
+const fmt=(k,opts)=>parse(k).toLocaleDateString(undefined,opts);
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const tones=['#69b8f4','#ae91f5','#f1b763','#74d6a3','#f18889','#c2db69'];
+const emojis=['💧','🧘','📖','🏃','🌙','✍️','🍎','🎯','☕','🌱','💪','🎨'];
+function initial(){
+ let defs=[['Drink water','💧',8,'cups'],['Meditate','🧘',10,'min'],['Read a book','📖',20,'pages'],['Move your body','🏃',1,'session']];
+ let habits=defs.map((a,i)=>({id:uid(),name:a[0],emoji:a[1],goal:a[2],unit:a[3],tone:tones[i],sample:true,days:[0,1,2,3,4,5,6],start:shift(today(),-83)}));
+ let logs={};habits.forEach((h,i)=>{for(let n=1;n<84;n++){let v=(n*17+i*13+n*n)%19;if(v<13)logs[h.id+'|'+shift(today(),-n)]=v<9?h.goal:Math.max(1,Math.floor(h.goal*.5))}logs[h.id+'|'+today()]=[5,10,0,0][i]});
+ return {version:1,habits,logs,journal:{},theme:'dark',sample:true}
+}
+let storage='habitloom-v1';
+try { let activeId=localStorage.getItem('habitloom-active'); if(activeId && sessionStorage.getItem('habitloom-unlocked')===activeId) storage='habitloom-profile-'+activeId; } catch {}
+let state;try{state=JSON.parse(localStorage.getItem(storage))||initial()}catch{state=initial()}
+if(state.sample&&!state.habits.some(h=>h.sample)){state.habits.forEach(h=>{if(['Drink water','Meditate','Read a book','Move your body'].includes(h.name)&&h.start===shift(today(),-83))h.sample=true})}
+let page='Overview',selected=today(),weekOffset=0,modalMode='',editing=null,toastTimer;
+function persist(){try{localStorage.setItem(storage,JSON.stringify(state))}catch{toast('Unable to save in this browser')}}
+function toast(s){$('#toast').textContent=s;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2200)}
+// Preserve the rules that were in effect on each day when a habit is edited.
+function ruleAt(h,k){
+ let revisions=h.revisions||[];
+ for(let i=revisions.length-1;i>=0;i--)if(revisions[i].from<=k)return revisions[i];
+ return h;
+}
+function scheduled(h,k){return k>=h.start&&ruleAt(h,k).days.includes(parse(k).getDay())}
+function targetAt(h,k){return ruleAt(h,k).goal}
+function updateHabitRules(h,data){
+ const old=ruleAt(h,today());
+ if(old.goal!==data.goal||old.unit!==data.unit||String(old.days)!==String(data.days)){
+  h.revisions||=[];
+  if(!h.revisions.length&&h.start<today())h.revisions.push({from:h.start,goal:old.goal,unit:old.unit,days:[...old.days]});
+  h.revisions=h.revisions.filter(r=>r.from<today());
+  h.revisions.push({from:today(),goal:data.goal,unit:data.unit,days:[...data.days]});
+ }
+ Object.assign(h,data);
+}
+function value(h,k){return Number(state.logs[h.id+'|'+k]||0)}
+function done(h,k){return value(h,k)>=targetAt(h,k)}
+function active(k){return state.habits.filter(h=>scheduled(h,k))}
+function stats(k){let a=active(k);return {total:a.length,count:a.filter(h=>done(h,k)).length}}
+function streak(h){let k=today(),n=0;if(scheduled(h,k)&&!done(h,k))k=shift(k,-1);for(let i=0;i<3660&&k>=h.start;i++,k=shift(k,-1)){if(!scheduled(h,k))continue;if(!done(h,k))break;n++}return n}
+function setValue(h,k,v){if(k>today())return;state.logs[h.id+'|'+k]=Math.max(0,Math.min(targetAt(h,k),Number(v)||0));persist();render()}
+function nav(){
+ $('#nav').innerHTML=['Overview','Habits','Insights','Journal'].map(k=>'<button class="navitem '+(page===k?'active':'')+'" data-page="'+k+'">'+icon(k)+k+'</button>').join('');
+ $('#themeBtn').innerHTML=icon('theme')+(state.theme==='dark'?'Light theme':'Dark theme');
+ $('#dataBtn').innerHTML=icon('data')+'Data & backup';
+ document.body.classList.toggle('light',state.theme==='light');$('#crumb').textContent=page;
+}
+function weekStart(){let d=parse(today());return shift(today(),-((d.getDay()+6)%7)+weekOffset*7)}
+function weekView(){let start=weekStart();return '<div class="week">'+Array.from({length:7},(_,i)=>{let k=shift(start,i);return '<button class="day '+(selected===k?'selected ':'')+(k===today()?'today':'')+'" data-date="'+k+'" '+(k>today()?'disabled':'')+'>'+fmt(k,{weekday:'short'})+'<b>'+parse(k).getDate()+'</b></button>'}).join('')+'</div>'}
+function habitCard(h,k,manage=false){
+ let v=value(h,k),goal=targetAt(h,k),unit=ruleAt(h,k).unit,pct=Math.min(100,100*v/goal),complete=v>=goal;
+ return '<div class="habit" style="--tone:'+h.tone+'"><div class="habiticon">'+esc(h.emoji)+'</div><div class="habitbody"><div class="habitname">'+(manage?esc(h.name):'<button class="namebtn" data-progress="'+h.id+'">'+esc(h.name)+'</button>')+'</div><div class="habitmeta">'+v+' / '+goal+' '+esc(unit)+(complete?' · Complete':'')+'</div><div class="progress"><i style="width:'+pct+'%"></i></div></div>'+(manage?'': '<button class="step '+(complete?'done':'')+'" data-log="'+h.id+'" aria-label="'+(complete?'Reset':'Add one to')+' '+esc(h.name)+'" '+(k>today()?'disabled':'')+'>'+(complete?'✓':'+')+'</button>')+'<button class="edit" data-edit="'+h.id+'" aria-label="Edit '+esc(h.name)+'">⋯</button></div>'
+}
+function heatmap(){
+ let cells=Array.from({length:84},(_,i)=>{let k=shift(today(),i-83),s=stats(k),r=s.total?s.count/s.total:0;return '<div class="cell level'+(r?Math.ceil(r*4):0)+'" title="'+k+' · '+s.count+'/'+s.total+' complete"></div>'}).join('');
+ return '<div class="heat">'+cells+'</div><div class="legend">Less '+[0,1,2,3,4].map(i=>'<i class="cell level'+i+'"></i>').join('')+' More</div>'
+}
+function metrics(){let total=0,completed=0,days=0;for(let i=0;i<30;i++){let s=stats(shift(today(),-i));total+=s.total;completed+=s.count;if(s.count)days++}return {rate:total?Math.round(completed/total*100):0,completed,days,best:Math.max(0,...state.habits.map(streak))}}
+function insightPanels(){let m=metrics();return '<div class="stack"><section class="panel"><div class="eyebrow">ACTIVITY</div><div class="panelhead" style="margin:6px 0 0"><h2>Consistency</h2></div><div class="range">Last 12 weeks · all habits</div>'+heatmap()+'</section><section class="panel"><div class="eyebrow">LAST 30 DAYS</div><h2 style="margin:7px 0 13px">Your stats</h2>'+[['Completion rate',m.rate+'%'],['Active days',m.days],['Longest current streak',m.best+' days']].map(a=>'<div class="statrow"><span class="statlabel">'+a[0]+'</span><b>'+a[1]+'</b></div>').join('')+'<div class="insight"><b>✦ Keep growing</b><br>'+ (m.best?'Your longest current streak is '+m.best+' days. Keep showing up for it.':'Complete a habit to start building a streak.')+'</div><button class="linkbtn" data-page="Insights" style="margin-top:14px">Explore insights →</button></section></div>'}
+function heading(title,sub,button=true){return '<div class="heading"><div><h1>'+title+'</h1><p class="sub">'+sub+'</p></div>'+(button?'<button class="primary" data-new>＋ New habit</button>':'')+'</div>'}
+function overview(){
+ let s=stats(today()),pct=s.total?Math.round(s.count/s.total*100):0;
+ return heading('Habit overview',fmt(today(),{weekday:'long',month:'long',day:'numeric'}))+(state.sample?'<div class="sample">Viewing example habits and history. <button class="linkbtn" data-clear-sample>Start fresh →</button></div>':'')+ '<section class="hero"><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 260 170" fill="none"><g stroke="#b9e66d" stroke-width="1.4"><path d="M30 161C78 118 134 105 205 12M72 132C40 119 43 96 39 79C66 85 86 103 82 124M97 116C82 89 83 67 91 47C112 67 119 87 111 104M130 91C120 65 126 40 139 24C156 44 158 60 144 78M160 63C158 39 171 19 184 8C193 31 189 44 177 51M87 123C116 128 136 123 149 111C126 103 109 106 97 115M122 99C150 106 176 94 189 81C163 77 145 83 134 90M153 73C179 79 199 68 213 52C192 49 172 56 163 64M181 46C207 45 227 30 234 13C213 17 199 28 192 36"/></g></svg></div><div class="hero-copy"><div class="eyebrow">TODAY’S PROGRESS</div><h2>'+ (pct===100?'Beautiful work.':pct?'You’re making progress.':'A fresh day to grow.')+'</h2><p>'+s.count+' of '+s.total+' habits complete today</p></div><div class="ringwrap"><div class="ring" style="--pct:'+pct+'%"><div class="ringinner"><b>'+pct+'%</b><small>COMPLETE</small></div></div></div></section><div class="grid"><section class="panel"><div class="panelhead"><div><div class="eyebrow">DAILY TRACKER</div><h2 style="margin-top:5px">'+(selected===today()?'Today’s habits':fmt(selected,{month:'short',day:'numeric'})+' habits')+'</h2></div><div class="habitsettings"><button class="iconbtn" data-week="-1" aria-label="Previous week">‹</button><button class="iconbtn" data-week="1" aria-label="Next week" '+(weekOffset>=0?'disabled':'')+'>›</button></div></div>'+weekView()+'<div class="habitlist">'+(active(selected).map(h=>habitCard(h,selected)).join('')||'<p class="empty">No habits scheduled for this day.</p>')+'</div>'+(selected!==today()?'<button class="linkbtn sectiongap" data-today>Back to today →</button>':'')+'</section>'+insightPanels()+'</div>';
+}
+function render(){
+ nav();let c=$('#content');
+ if(page==='Overview')c.innerHTML=overview();
+ if(page==='Habits')c.innerHTML=heading('Your habits','Manage routines, goals and schedules.')+'<section class="panel full"><div class="panelhead"><h2>All habits</h2><span class="range">'+state.habits.length+' habits</span></div><div class="habitlist">'+(state.habits.map(h=>habitCard(h,today(),true)).join('')||'<p class="empty">Create your first habit to get started.</p>')+'</div></section>';
+ if(page==='Insights')c.innerHTML=heading('Insights','See how your routines are adding up.',false)+'<div class="grid"><section class="panel"><div class="eyebrow">PER HABIT</div><h2 style="margin:6px 0 16px">Last 30 days</h2>'+state.habits.map(h=>{let total=0,n=0;for(let i=0;i<30;i++){let k=shift(today(),-i);if(scheduled(h,k)){total++;if(done(h,k))n++}}let p=total?Math.round(n/total*100):0;return '<div style="--tone:'+h.tone+'"><div class="statrow"><b>'+esc(h.emoji)+' '+esc(h.name)+'</b><span>'+p+'%</span></div><div class="reportbar"><i style="width:'+p+'%"></i></div></div>'}).join('')+'</section>'+insightPanels().replace('<button class="linkbtn" data-page="Insights" style="margin-top:14px">Explore insights →</button>','')+'</div>';
+ if(page==='Journal')c.innerHTML=heading('Daily journal','Capture a thought about your routines.',false)+'<section class="panel full"><div class="panelhead"><h2>'+fmt(selected,{weekday:'long',month:'long',day:'numeric'})+'</h2><input id="journalDate" aria-label="Journal date" type="date" value="'+selected+'" max="'+today()+'" style="width:auto"></div><textarea id="journalText" placeholder="What went well today? What could you try tomorrow?" style="width:100%;min-height:240px;resize:vertical;border:1px solid var(--border);border-radius:12px;background:var(--panel2);color:var(--text);font:inherit;padding:14px">'+esc(state.journal[selected]||'')+'</textarea><p class="range">Changes save automatically on this device.</p></section>';
+}
+function openModal(mode,h=null){
+ modalMode=mode;editing=h?.id||null;$('#modalTitle').textContent=mode==='habit'?(h?'Edit habit':'New habit'):'Data & backup';$('#save').classList.toggle('hidden',mode!=='habit');
+ if(mode==='habit'){
+ let days=h?.days||[0,1,2,3,4,5,6];
+ $('#fields').innerHTML='<label for="hName">Habit name</label><input id="hName" required maxlength="60" value="'+esc(h?.name||'')+'" placeholder="e.g. Drink water"><label for="hEmoji">Icon</label><select id="hEmoji">'+emojis.map(e=>'<option '+(e===(h?.emoji||'🌱')?'selected':'')+'>'+e+'</option>').join('')+'</select><div style="display:flex;gap:10px"><div style="flex:1"><label for="hGoal">Daily target</label><input id="hGoal" type="number" required min="1" max="9999" value="'+(h?.goal||1)+'"></div><div style="flex:1"><label for="hUnit">Unit</label><input id="hUnit" required maxlength="20" value="'+esc(h?.unit||'times')+'"></div></div><label>Color</label><div style="display:flex;gap:8px">'+tones.map((t,i)=>'<label style="margin:0;display:grid;place-items:center"><input type="radio" name="tone" value="'+t+'" '+(t===(h?.tone||tones[0])?'checked':'')+' style="accent-color:'+t+';width:20px;height:20px"></label>').join('')+'</div><label>Repeat on</label><div style="display:flex;gap:5px;flex-wrap:wrap">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((d,i)=>'<label style="margin:0;display:flex;align-items:center;gap:3px"><input type="checkbox" name="day" value="'+i+'" '+(days.includes(i)?'checked':'')+' style="width:auto;accent-color:var(--accent)">'+d+'</label>').join('')+'</div>'+(h?'<button type="button" class="danger sectiongap" id="deleteHabit">Delete habit and its history</button>':'');
+ $('#save').textContent=h?'Save changes':'Create habit';
+ }else{
+ $('#fields').innerHTML='<p class="sub">Your data stays in this browser. Download a backup to move it to another device or restore it later.</p><div class="stack sectiongap"><button type="button" class="secondary" id="exportData">Download backup</button><button type="button" class="secondary" id="importData">Restore backup</button><input type="file" id="fileData" accept=".json,application/json" class="hidden"><button type="button" class="danger" id="clearData">Clear all local data</button></div>';
+ }
+ $('#modal').showModal();
+}
+function closeModal(){$('#modal').close()}
+$('#form').addEventListener('submit',e=>{
+ e.preventDefault();if(modalMode==='progress'){let h=state.habits.find(x=>x.id===editing);if(h){setValue(h,selected,+$('#progressValue').value);closeModal();toast('Progress saved')}return}if(modalMode!=='habit')return;
+ let name=$('#hName').value.trim(),days=[...document.querySelectorAll('[name=day]:checked')].map(x=>+x.value);
+ if(!name||!days.length){toast('Enter a name and select at least one day');return}
+ let data={name,emoji:$('#hEmoji').value,goal:+$('#hGoal').value,unit:$('#hUnit').value.trim()||'times',tone:document.querySelector('[name=tone]:checked').value,days};
+ if(editing)updateHabitRules(state.habits.find(h=>h.id===editing),data);else state.habits.push({...data,id:uid(),start:today()});
+ persist();closeModal();render();toast(editing?'Habit updated':'Habit created')
+});
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.page){page=b.dataset.page;if(page==='Overview'){selected=today();weekOffset=0}if(page==='Journal'){selected=today()}$('.sidebar').classList.remove('open');render()}
+ if(b.hasAttribute('data-new'))openModal('habit');
+ if(b.dataset.edit)openModal('habit',state.habits.find(h=>h.id===b.dataset.edit));
+ if(b.dataset.progress){let h=state.habits.find(x=>x.id===b.dataset.progress);if(h){modalMode='progress';editing=h.id;$('#modalTitle').textContent='Log '+h.name;$('#fields').innerHTML='<label for="progressValue">Progress ('+esc(ruleAt(h,selected).unit)+')</label><input id="progressValue" type="number" min="0" max="'+targetAt(h,selected)+'" step="1" required value="'+value(h,selected)+'"><p class="range">Target: '+h.goal+' · '+selected+'</p>';$('#save').classList.remove('hidden');$('#save').textContent='Save progress';$('#modal').showModal()}}
+ if(b.dataset.log){let h=state.habits.find(h=>h.id===b.dataset.log);if(h){setValue(h,selected,done(h,selected)?0:value(h,selected)+1);toast(done(h,selected)?'Habit complete!':'Progress saved')}}
+ if(b.dataset.week){weekOffset=Math.min(0,weekOffset+Number(b.dataset.week));selected=weekOffset===0?today():weekStart();render()}
+ if(b.dataset.date){selected=b.dataset.date;render()}
+ if(b.hasAttribute('data-today')){selected=today();weekOffset=0;render()}
+ if(b.id==='themeBtn'){state.theme=state.theme==='dark'?'light':'dark';persist();render()}
+ if(b.id==='dataBtn')openModal('data');
+ if(b.id==='closeModal'||b.id==='cancel')closeModal();
+ if(b.id==='mobileMenu')$('.sidebar').classList.toggle('open');
+ if(b.id==='deleteHabit'&&confirm('Delete this habit and all its history?')){(state.goals||[]).filter(g=>g.linkedHabit===editing).forEach(g=>{let h=state.habits.find(x=>x.id===editing);g.current=Math.min(g.target,Object.keys(state.logs).filter(k=>k.startsWith(editing+'|')&&k.slice(editing.length+1)>=(g.start||h.start)&&done(h,k.slice(editing.length+1))&&scheduled(h,k.slice(editing.length+1))).length);delete g.linkedHabit});state.habits=state.habits.filter(h=>h.id!==editing);Object.keys(state.logs).filter(k=>k.startsWith(editing+'|')).forEach(k=>delete state.logs[k]);persist();closeModal();render();toast('Habit deleted')}
+ if(b.id==='exportData'&&window.Capacitor?.isNativePlatform?.()){nativeExport();return}
+ if(b.id==='exportData'){let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='habitloom-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ if(b.id==='importData')$('#fileData').click();
+ if(b.hasAttribute('data-clear-sample')&&confirm('Remove the example habits and their history? Any edits to these habits will also be removed.')){state.habits=state.habits.filter(h=>!h.sample);Object.keys(state.logs).forEach(k=>{if(!state.habits.some(h=>k.startsWith(h.id+'|')))delete state.logs[k]});state.sample=false;persist();render();toast('Example habits removed')}
+ if(b.id==='clearData'&&confirm('Permanently clear all habits, history and journal entries on this device?')){state={version:1,habits:[],logs:{},journal:{},theme:state.theme,sample:false};persist();closeModal();render();toast('Local data cleared')}
+});
+document.addEventListener('input',e=>{if(e.target.id==='journalText'){state.journal[selected]=e.target.value;persist()}});
+document.addEventListener('change',async e=>{
+ if(e.target.id==='journalDate'&&e.target.value&&e.target.value<=today()){selected=e.target.value;render()}
+ if(e.target.id==='fileData'&&e.target.files[0]){
+ try{
+ if(e.target.files[0].size>5000000)throw Error();
+ let s=JSON.parse(await e.target.files[0].text());
+ if(s.version!==1||!Array.isArray(s.habits)||!s.logs||!s.journal||!s.habits.every(h=>typeof h.id==='string'&&/^[a-zA-Z0-9-]+$/.test(h.id)&&typeof h.name==='string'&&emojis.includes(h.emoji)&&tones.includes(h.tone)&&Number.isInteger(h.goal)&&h.goal>0&&Array.isArray(h.days)&&h.days.every(d=>Number.isInteger(d)&&d>=0&&d<=6)&&/^\d{4}-\d{2}-\d{2}$/.test(h.start)))throw Error();
+ if(s.goals!==undefined&&(!Array.isArray(s.goals)||!s.goals.every(g=>g&&/^[a-zA-Z0-9-]+$/.test(g.id)&&typeof g.name==='string'&&typeof g.unit==='string'&&emojis.includes(g.emoji)&&tones.includes(g.tone)&&Number.isFinite(g.target)&&g.target>0&&Number.isFinite(g.current)&&g.current>=0&&/^\d{4}-\d{2}-\d{2}$/.test(g.date)&&!isNaN(parse(g.date).getTime())&&(!g.linkedHabit||/^[a-zA-Z0-9-]+$/.test(g.linkedHabit)))))throw Error();
+ if(typeof s.logs!=='object'||Array.isArray(s.logs)||typeof s.journal!=='object'||Array.isArray(s.journal))throw Error();
+ if(!Object.entries(s.logs).every(([k,v])=>/^[a-zA-Z0-9-]+\|\d{4}-\d{2}-\d{2}$/.test(k)&&Number.isFinite(v)&&v>=0))throw Error();
+ if(!Object.entries(s.journal).every(([k,v])=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&typeof v==='string'))throw Error();
+ if(!s.habits.every(h=>typeof h.unit==='string'&&(!h.revisions||(Array.isArray(h.revisions)&&h.revisions.every(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.from)&&Number.isInteger(r.goal)&&r.goal>0&&typeof r.unit==='string'&&Array.isArray(r.days)&&r.days.every(d=>Number.isInteger(d)&&d>=0&&d<=6))))))throw Error();
+ if(s.plan&&(!s.plan.answers||!Array.isArray(s.plan.packs)||!s.plan.packs.every(i=>Number.isInteger(i)&&i>=0&&i<4)||!['motivation','challenge','time','minutes','schedule','horizon','vision','theme'].every(k=>typeof s.plan.answers[k]==='string')))throw Error();
+ if(confirm('Replace your current local data with this backup?')){state=s;state.theme=['dark','light','ocean','plum'].includes(state.theme)?state.theme:'dark';persist();closeModal();render();toast('Backup restored')}
+ }catch{toast('Invalid Habitloom backup')}
+ }
+});
+persist();render();
+</script><script>var HabitloomCrypto=(()=>{var D=Object.defineProperty;var Q=Object.getOwnPropertyDescriptor;var Y=Object.getOwnPropertyNames;var Z=Object.prototype.hasOwnProperty;var $=(e,t)=>{for(var s in t)D(e,s,{get:t[s],enumerable:!0})},tt=(e,t,s,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let o of Y(t))!Z.call(e,o)&&o!==s&&D(e,o,{get:()=>t[o],enumerable:!(n=Q(t,o))||n.enumerable});return e};var et=e=>tt(D({},"__esModule",{value:!0}),e);var ft={};$(ft,{derivePin:()=>at});function st(e){return e instanceof Uint8Array||ArrayBuffer.isView(e)&&e.constructor.name==="Uint8Array"}function A(e){if(!Number.isSafeInteger(e)||e<0)throw new Error("positive integer expected, got "+e)}function H(e,...t){if(!st(e))throw new Error("Uint8Array expected");if(t.length>0&&!t.includes(e.length))throw new Error("Uint8Array expected of length "+t+", got length="+e.length)}function _(e){if(typeof e!="function"||typeof e.create!="function")throw new Error("Hash should be wrapped by utils.createHasher");A(e.outputLen),A(e.blockLen)}function L(e,t=!0){if(e.destroyed)throw new Error("Hash instance has been destroyed");if(t&&e.finished)throw new Error("Hash#digest() has already been called")}function O(e,t){H(e);let s=t.outputLen;if(e.length<s)throw new Error("digestInto() expects output buffer of length at least "+s)}function p(...e){for(let t=0;t<e.length;t++)e[t].fill(0)}function B(e){return new DataView(e.buffer,e.byteOffset,e.byteLength)}function u(e,t){return e<<32-t|e>>>t}var W=typeof Uint8Array.from([]).toHex=="function"&&typeof Uint8Array.fromHex=="function",nt=Array.from({length:256},(e,t)=>t.toString(16).padStart(2,"0"));function R(e){if(H(e),W)return e.toHex();let t="";for(let s=0;s<e.length;s++)t+=nt[e[s]];return t}var l={_0:48,_9:57,A:65,F:70,a:97,f:102};function V(e){if(e>=l._0&&e<=l._9)return e-l._0;if(e>=l.A&&e<=l.F)return e-(l.A-10);if(e>=l.a&&e<=l.f)return e-(l.a-10)}function j(e){if(typeof e!="string")throw new Error("hex string expected, got "+typeof e);if(W)return Uint8Array.fromHex(e);let t=e.length,s=t/2;if(t%2)throw new Error("hex string expected, got unpadded hex of length "+t);let n=new Uint8Array(s);for(let o=0,r=0;o<s;o++,r+=2){let i=V(e.charCodeAt(r)),c=V(e.charCodeAt(r+1));if(i===void 0||c===void 0){let a=e[r]+e[r+1];throw new Error('hex string expected, got non-hex character "'+a+'" at index '+r)}n[o]=i*16+c}return n}var ot=async()=>{};async function P(e,t,s){let n=Date.now();for(let o=0;o<e;o++){s(o);let r=Date.now()-n;r>=0&&r<t||(await ot(),n+=r)}}function K(e){if(typeof e!="string")throw new Error("string expected");return new Uint8Array(new TextEncoder().encode(e))}function U(e){return typeof e=="string"&&(e=K(e)),H(e),e}function T(e){return typeof e=="string"&&(e=K(e)),H(e),e}function M(e,t){if(t!==void 0&&{}.toString.call(t)!=="[object Object]")throw new Error("options should be object or undefined");return Object.assign(e,t)}var m=class{};function N(e){let t=n=>e().update(U(n)).digest(),s=e();return t.outputLen=s.outputLen,t.blockLen=s.blockLen,t.create=()=>e(),t}var k=class extends m{constructor(t,s){super(),this.finished=!1,this.destroyed=!1,_(t);let n=U(s);if(this.iHash=t.create(),typeof this.iHash.update!="function")throw new Error("Expected instance of class which extends utils.Hash");this.blockLen=this.iHash.blockLen,this.outputLen=this.iHash.outputLen;let o=this.blockLen,r=new Uint8Array(o);r.set(n.length>o?t.create().update(n).digest():n);for(let i=0;i<r.length;i++)r[i]^=54;this.iHash.update(r),this.oHash=t.create();for(let i=0;i<r.length;i++)r[i]^=106;this.oHash.update(r),p(r)}update(t){return L(this),this.iHash.update(t),this}digestInto(t){L(this),H(t,this.outputLen),this.finished=!0,this.iHash.digestInto(t),this.oHash.update(t),this.oHash.digestInto(t),this.destroy()}digest(){let t=new Uint8Array(this.oHash.outputLen);return this.digestInto(t),t}_cloneInto(t){t||(t=Object.create(Object.getPrototypeOf(this),{}));let{oHash:s,iHash:n,finished:o,destroyed:r,blockLen:i,outputLen:c}=this;return t=t,t.finished=o,t.destroyed=r,t.blockLen=i,t.outputLen=c,t.oHash=s._cloneInto(t.oHash),t.iHash=n._cloneInto(t.iHash),t}clone(){return this._cloneInto()}destroy(){this.destroyed=!0,this.oHash.destroy(),this.iHash.destroy()}},G=(e,t,s)=>new k(e,t).update(s).digest();G.create=(e,t)=>new k(e,t);function rt(e,t,s,n){_(e);let o=M({dkLen:32,asyncTick:10},n),{c:r,dkLen:i,asyncTick:c}=o;if(A(r),A(i),A(c),r<1)throw new Error("iterations (c) should be >= 1");let a=T(t),f=T(s),x=new Uint8Array(i),h=G.create(e,a),b=h._cloneInto().update(f);return{c:r,dkLen:i,asyncTick:c,DK:x,PRF:h,PRFSalt:b}}function it(e,t,s,n,o){return e.destroy(),t.destroy(),n&&n.destroy(),p(o),s}async function v(e,t,s,n){let{c:o,dkLen:r,asyncTick:i,DK:c,PRF:a,PRFSalt:f}=rt(e,t,s,n),x,h=new Uint8Array(4),b=B(h),d=new Uint8Array(a.outputLen);for(let I=1,g=0;g<r;I++,g+=a.outputLen){let E=c.subarray(g,g+a.outputLen);b.setInt32(0,I,!1),(x=f._cloneInto(x)).update(h).digestInto(d),E.set(d.subarray(0,E.length)),await P(o-1,i,()=>{a._cloneInto(x).update(d).digestInto(d);for(let S=0;S<E.length;S++)E[S]^=d[S]})}return it(a,f,c,x,d)}function ct(e,t,s,n){if(typeof e.setBigUint64=="function")return e.setBigUint64(t,s,n);let o=BigInt(32),r=BigInt(4294967295),i=Number(s>>o&r),c=Number(s&r),a=n?4:0,f=n?0:4;e.setUint32(t+a,i,n),e.setUint32(t+f,c,n)}function J(e,t,s){return e&t^~e&s}function X(e,t,s){return e&t^e&s^t&s}var F=class extends m{constructor(t,s,n,o){super(),this.finished=!1,this.length=0,this.pos=0,this.destroyed=!1,this.blockLen=t,this.outputLen=s,this.padOffset=n,this.isLE=o,this.buffer=new Uint8Array(t),this.view=B(this.buffer)}update(t){L(this),t=U(t),H(t);let{view:s,buffer:n,blockLen:o}=this,r=t.length;for(let i=0;i<r;){let c=Math.min(o-this.pos,r-i);if(c===o){let a=B(t);for(;o<=r-i;i+=o)this.process(a,i);continue}n.set(t.subarray(i,i+c),this.pos),this.pos+=c,i+=c,this.pos===o&&(this.process(s,0),this.pos=0)}return this.length+=t.length,this.roundClean(),this}digestInto(t){L(this),O(t,this),this.finished=!0;let{buffer:s,view:n,blockLen:o,isLE:r}=this,{pos:i}=this;s[i++]=128,p(this.buffer.subarray(i)),this.padOffset>o-i&&(this.process(n,0),i=0);for(let h=i;h<o;h++)s[h]=0;ct(n,o-8,BigInt(this.length*8),r),this.process(n,0);let c=B(t),a=this.outputLen;if(a%4)throw new Error("_sha2: outputLen should be aligned to 32bit");let f=a/4,x=this.get();if(f>x.length)throw new Error("_sha2: outputLen bigger than state");for(let h=0;h<f;h++)c.setUint32(4*h,x[h],r)}digest(){let{buffer:t,outputLen:s}=this;this.digestInto(t);let n=t.slice(0,s);return this.destroy(),n}_cloneInto(t){t||(t=new this.constructor),t.set(...this.get());let{blockLen:s,buffer:n,length:o,finished:r,destroyed:i,pos:c}=this;return t.destroyed=i,t.finished=r,t.length=o,t.pos=c,o%s&&t.buffer.set(n),t}clone(){return this._cloneInto()}},y=Uint32Array.from([1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225]);var ht=Uint32Array.from([1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298]),w=new Uint32Array(64),C=class extends F{constructor(t=32){super(64,t,8,!1),this.A=y[0]|0,this.B=y[1]|0,this.C=y[2]|0,this.D=y[3]|0,this.E=y[4]|0,this.F=y[5]|0,this.G=y[6]|0,this.H=y[7]|0}get(){let{A:t,B:s,C:n,D:o,E:r,F:i,G:c,H:a}=this;return[t,s,n,o,r,i,c,a]}set(t,s,n,o,r,i,c,a){this.A=t|0,this.B=s|0,this.C=n|0,this.D=o|0,this.E=r|0,this.F=i|0,this.G=c|0,this.H=a|0}process(t,s){for(let h=0;h<16;h++,s+=4)w[h]=t.getUint32(s,!1);for(let h=16;h<64;h++){let b=w[h-15],d=w[h-2],I=u(b,7)^u(b,18)^b>>>3,g=u(d,17)^u(d,19)^d>>>10;w[h]=g+w[h-7]+I+w[h-16]|0}let{A:n,B:o,C:r,D:i,E:c,F:a,G:f,H:x}=this;for(let h=0;h<64;h++){let b=u(c,6)^u(c,11)^u(c,25),d=x+b+J(c,a,f)+ht[h]+w[h]|0,g=(u(n,2)^u(n,13)^u(n,22))+X(n,o,r)|0;x=f,f=a,a=c,c=i+d|0,i=r,r=o,o=n,n=d+g|0}n=n+this.A|0,o=o+this.B|0,r=r+this.C|0,i=i+this.D|0,c=c+this.E|0,a=a+this.F|0,f=f+this.G|0,x=x+this.H|0,this.set(n,o,r,i,c,a,f,x)}roundClean(){p(w)}destroy(){this.set(0,0,0,0,0,0,0,0),p(this.buffer)}};var q=N(()=>new C);var z=q;async function at(e,t){return R(await v(z,new TextEncoder().encode(e),j(t),{c:21e4,dkLen:32,asyncTick:12}))}return et(ft);})();
+/*! Bundled license information:
+
+@noble/hashes/esm/utils.js:
+  (*! noble-hashes - MIT License (c) 2022 Paul Miller (paulmillr.com) *)
+*/
+</script><script>(()=>{var L;(function(r){r.Unimplemented="UNIMPLEMENTED",r.Unavailable="UNAVAILABLE"})(L||(L={}));var P=class extends Error{constructor(e,t,i){super(e),this.message=e,this.code=t,this.data=i}},I=r=>{var e,t;return r?.androidBridge?"android":!((t=(e=r?.webkit)===null||e===void 0?void 0:e.messageHandlers)===null||t===void 0)&&t.bridge?"ios":"web"},M=r=>{let e=r.CapacitorCustomPlatform||null,t=r.Capacitor||{},i=t.Plugins=t.Plugins||{},s=()=>e!==null?e.name:I(r),n=()=>s()!=="web",a=o=>{let c=w.get(o);return!!(c?.platforms.has(s())||d(o))},d=o=>{var c;return(c=t.PluginHeaders)===null||c===void 0?void 0:c.find(k=>k.name===o)},u=o=>r.console.error(o),w=new Map,C=(o,c={})=>{let k=w.get(o);if(k)return console.warn(`Capacitor plugin "${o}" already registered. Cannot register plugins twice.`),k.proxy;let v=s(),p=d(o),m,_=async()=>(!m&&v in c?m=typeof c[v]=="function"?m=await c[v]():m=c[v]:e!==null&&!m&&"web"in c&&(m=typeof c.web=="function"?m=await c.web():m=c.web),m),q=(l,f)=>{var g,y;if(p){let b=p?.methods.find(h=>f===h.name);if(b)return b.rtype==="promise"?h=>t.nativePromise(o,f.toString(),h):(h,O)=>t.nativeCallback(o,f.toString(),h,O);if(l)return(g=l[f])===null||g===void 0?void 0:g.bind(l)}else{if(l)return(y=l[f])===null||y===void 0?void 0:y.bind(l);throw new P(`"${o}" plugin is not implemented on ${v}`,L.Unimplemented)}},U=l=>{let f,g=(...y)=>{let b=_().then(h=>{let O=q(h,l);if(O){let $=O(...y);return f=$?.remove,$}else throw new P(`"${o}.${l}()" is not implemented on ${v}`,L.Unimplemented)});return l==="addListener"&&(b.remove=async()=>f()),b};return g.toString=()=>`${l.toString()}() { [capacitor code] }`,Object.defineProperty(g,"name",{value:l,writable:!1,configurable:!1}),g},R=U("addListener"),F=U("removeListener"),B=(l,f)=>{let g=R({eventName:l},f),y=async()=>{let h=await g;F({eventName:l,callbackId:h},f)},b=new Promise(h=>g.then(()=>h({remove:y})));return b.remove=async()=>{console.warn("Using addListener() without 'await' is deprecated."),await y()},b},j=new Proxy({},{get(l,f){switch(f){case"$$typeof":return;case"toJSON":return()=>({});case"addListener":return p?B:R;case"removeListener":return F;default:return U(f)}}});return i[o]=j,w.set(o,{name:o,proxy:j,platforms:new Set([...Object.keys(c),...p?[v]:[]])}),j};return t.convertFileSrc||(t.convertFileSrc=o=>o),t.getPlatform=s,t.handleError=u,t.isNativePlatform=n,t.isPluginAvailable=a,t.registerPlugin=C,t.Exception=P,t.DEBUG=!!t.DEBUG,t.isLoggingEnabled=!!t.isLoggingEnabled,t},K=r=>r.Capacitor=M(r),E=K(typeof globalThis<"u"?globalThis:typeof self<"u"?self:typeof window<"u"?window:typeof global<"u"?global:{}),A=E.registerPlugin,x=class{constructor(){this.listeners={},this.retainedEventArguments={},this.windowListeners={}}addListener(e,t){let i=!1;this.listeners[e]||(this.listeners[e]=[],i=!0),this.listeners[e].push(t);let n=this.windowListeners[e];n&&!n.registered&&this.addWindowListener(n),i&&this.sendRetainedArgumentsForEvent(e);let a=async()=>this.removeListener(e,t);return Promise.resolve({remove:a})}async removeAllListeners(){this.listeners={};for(let e in this.windowListeners)this.removeWindowListener(this.windowListeners[e]);this.windowListeners={}}notifyListeners(e,t,i){let s=this.listeners[e];if(!s){if(i){let n=this.retainedEventArguments[e];n||(n=[]),n.push(t),this.retainedEventArguments[e]=n}return}s.forEach(n=>n(t))}hasListeners(e){var t;return!!(!((t=this.listeners[e])===null||t===void 0)&&t.length)}registerWindowListener(e,t){this.windowListeners[t]={registered:!1,windowEventName:e,pluginEventName:t,handler:i=>{this.notifyListeners(t,i)}}}unimplemented(e="not implemented"){return new E.Exception(e,L.Unimplemented)}unavailable(e="not available"){return new E.Exception(e,L.Unavailable)}async removeListener(e,t){let i=this.listeners[e];if(!i)return;let s=i.indexOf(t);this.listeners[e].splice(s,1),this.listeners[e].length||this.removeWindowListener(this.windowListeners[e])}addWindowListener(e){window.addEventListener(e.windowEventName,e.handler),e.registered=!0}removeWindowListener(e){e&&(window.removeEventListener(e.windowEventName,e.handler),e.registered=!1)}sendRetainedArgumentsForEvent(e){let t=this.retainedEventArguments[e];t&&(delete this.retainedEventArguments[e],t.forEach(i=>{this.notifyListeners(e,i)}))}};var H=r=>encodeURIComponent(r).replace(/%(2[346B]|5E|60|7C)/g,decodeURIComponent).replace(/[()]/g,escape),D=r=>r.replace(/(%[\dA-F]{2})+/gi,decodeURIComponent),S=class extends x{async getCookies(){let e=document.cookie,t={};return e.split(";").forEach(i=>{if(i.length<=0)return;let[s,n]=i.replace(/=/,"CAP_COOKIE").split("CAP_COOKIE");s=D(s).trim(),n=D(n).trim(),t[s]=n}),t}async setCookie(e){try{let t=H(e.key),i=H(e.value),s=e.expires?`; expires=${e.expires.replace("expires=","")}`:"",n=(e.path||"/").replace("path=",""),a=e.url!=null&&e.url.length>0?`domain=${e.url}`:"";document.cookie=`${t}=${i||""}${s}; path=${n}; ${a};`}catch(t){return Promise.reject(t)}}async deleteCookie(e){try{document.cookie=`${e.key}=; Max-Age=0`}catch(t){return Promise.reject(t)}}async clearCookies(){try{let e=document.cookie.split(";")||[];for(let t of e)document.cookie=t.replace(/^ +/,"").replace(/=.*/,`=;expires=${new Date().toUTCString()};path=/`)}catch(e){return Promise.reject(e)}}async clearAllCookies(){try{await this.clearCookies()}catch(e){return Promise.reject(e)}}},J=A("CapacitorCookies",{web:()=>new S}),W=async r=>new Promise((e,t)=>{let i=new FileReader;i.onload=()=>{let s=i.result;e(s.indexOf(",")>=0?s.split(",")[1]:s)},i.onerror=s=>t(s),i.readAsDataURL(r)}),G=(r={})=>{let e=Object.keys(r);return Object.keys(r).map(s=>s.toLocaleLowerCase()).reduce((s,n,a)=>(s[n]=r[e[a]],s),{})},V=(r,e=!0)=>r?Object.entries(r).reduce((i,s)=>{let[n,a]=s,d,u;return Array.isArray(a)?(u="",a.forEach(w=>{d=e?encodeURIComponent(w):w,u+=`${n}=${d}&`}),u.slice(0,-1)):(d=e?encodeURIComponent(a):a,u=`${n}=${d}`),`${i}&${u}`},"").substr(1):null,z=(r,e={})=>{let t=Object.assign({method:r.method||"GET",headers:r.headers},e),s=G(r.headers)["content-type"]||"";if(typeof r.data=="string")t.body=r.data;else if(s.includes("application/x-www-form-urlencoded")){let n=new URLSearchParams;for(let[a,d]of Object.entries(r.data||{}))n.set(a,d);t.body=n.toString()}else if(s.includes("multipart/form-data")||r.data instanceof FormData){let n=new FormData;if(r.data instanceof FormData)r.data.forEach((d,u)=>{n.append(u,d)});else for(let d of Object.keys(r.data))n.append(d,r.data[d]);t.body=n;let a=new Headers(t.headers);a.delete("content-type"),t.headers=a}else(s.includes("application/json")||typeof r.data=="object")&&(t.body=JSON.stringify(r.data));return t},T=class extends x{async request(e){let t=z(e,e.webFetchExtra),i=V(e.params,e.shouldEncodeUrlParams),s=i?`${e.url}?${i}`:e.url,n=await fetch(s,t),a=n.headers.get("content-type")||"",{responseType:d="text"}=n.ok?e:{};a.includes("application/json")&&(d="json");let u,w;switch(d){case"arraybuffer":case"blob":w=await n.blob(),u=await W(w);break;case"json":u=await n.json();break;case"document":case"text":default:u=await n.text()}let C={};return n.headers.forEach((o,c)=>{C[c]=o}),{data:u,headers:C,status:n.status,url:n.url}}async get(e){return this.request(Object.assign(Object.assign({},e),{method:"GET"}))}async post(e){return this.request(Object.assign(Object.assign({},e),{method:"POST"}))}async put(e){return this.request(Object.assign(Object.assign({},e),{method:"PUT"}))}async patch(e){return this.request(Object.assign(Object.assign({},e),{method:"PATCH"}))}async delete(e){return this.request(Object.assign(Object.assign({},e),{method:"DELETE"}))}},Q=A("CapacitorHttp",{web:()=>new T});if(E.isNativePlatform())for(let r of["Filesystem","Share","LocalNotifications"])A(r);})();
+/*! Bundled license information:
+
+@capacitor/core/dist/index.js:
+  (*! Capacitor: https://capacitorjs.com/ - MIT License *)
+*/
+</script><script>/* Habitloom mobile studio */
+const palettes=[['dark','Forest','#b9e66d','#19251b'],['light','Daylight','#a6d64d','#f1f5eb'],['ocean','Ocean','#68d9ed','#112936'],['plum','Aurora','#d1a5ff','#2b2038']];
+const packs=[
+ {name:'Feel energized',emoji:'⚡',habit:['Drink water','💧',8,'cups'],goal:'Build a hydration routine'},
+ {name:'Find calm',emoji:'🧘',habit:['Meditate','🧘',10,'min'],goal:'Build a mindfulness practice'},
+ {name:'Keep learning',emoji:'📖',habit:['Read a book','📖',20,'pages'],goal:'Read consistently'},
+ {name:'Move daily',emoji:'🏃',habit:['Move your body','🏃',1,'session'],goal:'Build a movement routine'}
+];
+paths.Goals='<path d="M12 21a9 9 0 1 1 9-9M12 16a4 4 0 1 1 4-4M12 12l8-8m-4 0h4v4"/>';
+paths.Focus='<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>';
+paths.Settings='<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>';
+const baseRender=render,baseNav=nav;
+nav=function(){
+ baseNav();
+ const items=['Overview','Habits','Goals','Insights','Focus','Journal'];
+ $('#nav').innerHTML=items.map(k=>'<button class="navitem '+(page===k?'active':'')+'" data-page="'+k+'">'+icon(k)+k+'</button>').join('');
+ $('#settingsBtn').innerHTML=icon('Settings')+'Settings';
+ $('#settingsBtn').classList.toggle('active',page==='Settings');
+ $('#themeBtn').classList.add('hidden');
+ $('#bottomNav').innerHTML=[['Overview','Today'],['Habits','Habits'],['Goals','Goals'],['Insights','Stats'],['Focus','Focus']].map(([k,l])=>'<button data-page="'+k+'" class="'+(page===k?'active':'')+'">'+icon(k)+'<span>'+l+'</span></button>').join('');
+ const profile=currentProfile();$('.profile .avatar').textContent=profile?profile.name[0].toUpperCase():'Y';
+ $('.profile b').textContent=profile?profile.name:'Your workspace';$('.profile small').textContent=profile?'Local profile':'Sign in or create profile';
+ document.body.dataset.palette=state.theme||'dark';
+ document.body.classList.toggle('reduce-motion',!!state.reduceMotion);
+ document.body.classList.toggle('light',state.theme==='light');
+};
+let chartRange=14,focusSeconds=1500,focusRunning=false,focusEnd=0,focusLength=25;
+function trendChart(){
+ let n=chartRange,points=Array.from({length:n},(_,i)=>{let k=shift(today(),i-n+1),s=stats(k);return {k,p:s.total?s.count/s.total:0}});
+ let w=340,h=125,base=110,coords=points.map((p,i)=>[8+i*(w-16)/(n-1),base-p.p*94]);
+ let line='M'+coords[0].join(' ');
+ for(let i=1;i<n;i++){let [x0,y0]=coords[i-1],[x1,y1]=coords[i],mid=(x0+x1)/2;line+=' C'+mid+' '+y0+' '+mid+' '+y1+' '+x1+' '+y1}
+ let avg=Math.round(points.reduce((a,b)=>a+b.p,0)/n*100);
+ return '<section class="panel trend"><div class="panelhead"><div><div class="eyebrow">PERFORMANCE</div><h2 style="margin-top:5px">Progress trend</h2></div><select id="chartRange" aria-label="Chart range" style="width:auto;padding:7px 9px">'+[7,14,30].map(v=>'<option value="'+v+'" '+(n===v?'selected':'')+'>'+v+' days</option>').join('')+'</select></div><div class="trendvalue">'+avg+'% <small>average daily completion</small></div><svg class="trendchart" viewBox="0 0 340 125" role="img" aria-label="Daily completion trend over '+n+' days, average '+avg+' percent"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".38"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>'+[16,63,110].map(y=>'<path d="M8 '+y+'H332" stroke="var(--border)" stroke-dasharray="3 5"/>').join('')+'<path d="'+line+' L332 110 L8 110 Z" fill="url(#area)" class="chartarea"/><path d="'+line+'" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" pathLength="1" class="chartline"/><circle cx="'+coords[n-1][0]+'" cy="'+coords[n-1][1]+'" r="4" fill="var(--accent)"/></svg><div class="chartlabels"><span>'+fmt(points[0].k,{month:'short',day:'numeric'})+'</span><span>Today</span></div></section>';
+}
+function goalPage(){
+ let goals=state.goals||[];
+ return heading('Future goals','Give your routines a bigger direction.',false)+'<div class="goalbar"><button class="primary" data-goal-new>＋ Add goal</button></div><div class="goalgrid">'+(goals.map(g=>{
+ let pct=Math.min(100,Math.round(g.current/g.target*100)),left=Math.round((parse(g.date)-parse(today()))/86400000);
+ return '<section class="panel goalcard" style="--tone:'+g.tone+'"><div class="goalcardtop"><span class="habiticon">'+esc(g.emoji)+'</span><button class="edit" data-goal-edit="'+g.id+'" aria-label="Edit goal">⋯</button></div><h2>'+esc(g.name)+'</h2><p class="sub">'+(pct===100?'Goal reached':left<0?'Target date passed':left+' days to go')+' · '+fmt(g.date,{month:'short',day:'numeric',year:'numeric'})+'</p><div class="goalnumbers"><b>'+pct+'%</b><span>'+g.current+' / '+g.target+' '+esc(g.unit)+'</span></div><div class="goaltrack"><i style="width:'+pct+'%"></i></div><button class="secondary sectiongap" data-goal-log="'+g.id+'">Update progress</button></section>';
+ }).join('')||'<section class="panel"><div class="empty">Your goals will appear here. Add a target and a date to get started.</div></section>')+'</div>';
+}
+function settingsPage(){
+ return heading('Settings','Make Habitloom feel like yours.',false)+'<div class="settingsgrid"><section class="panel"><div class="eyebrow">APPEARANCE</div><h2 style="margin:6px 0 14px">Theme</h2><div class="palettegrid">'+palettes.map(([id,label,a,b])=>'<button class="palette '+((state.theme||'dark')===id?'chosen':'')+'" data-palette="'+id+'" aria-pressed="'+((state.theme||'dark')===id)+'"><span style="background:'+b+'"><i style="background:'+a+'"></i></span>'+label+'</button>').join('')+'</div><label class="settingrow"><span><b>Reduce motion</b><small>Limit decorative animations</small></span><input type="checkbox" id="reduceMotion" '+(state.reduceMotion?'checked':'')+'></label></section><section class="panel"><div class="eyebrow">ACCOUNT</div><h2 style="margin:6px 0 10px">'+esc(currentProfile()?.name||'Local workspace')+'</h2><p class="sub">Profiles use a PIN on this device. The PIN is hashed, but workspace data is stored locally without encryption. There is no cloud sync.</p><button class="secondary sectiongap" data-account>'+(currentProfile()?'Manage sign-in':'Sign in / create profile')+'</button></section><section class="panel"><div class="eyebrow">YOUR DATA</div><h2 style="margin:6px 0 10px">Backup & journal</h2><p class="sub">Export your data or open your daily journal.</p><div class="actions" style="justify-content:flex-start;flex-wrap:wrap"><button class="secondary" id="settingsData">Data & backup</button><button class="secondary" data-page="Journal">Journal</button></div></section><section class="panel"><div class="eyebrow">GET STARTED</div><h2 style="margin:6px 0 10px">Personal plan guide</h2><p class="sub">Update your preferences and add goals without changing existing habits.</p><button class="secondary sectiongap" data-welcome>Open guide</button></section></div>';
+}
+function focusPage(){return heading('Focus session','Make room for one routine at a time.',false)+'<section class="panel focuspanel"><div class="eyebrow">FOCUS TIMER</div><div class="timerface" id="timerFace">'+timerText()+'</div><div class="timerpresets">'+[15,25,45].map(n=>'<button class="secondary '+(n===focusLength?'chosen':'')+'" data-duration="'+n+'">'+n+' min</button>').join('')+'</div><div class="actions" style="justify-content:center"><button class="primary" data-timer>'+(focusRunning?'Pause':'Start session')+'</button><button class="secondary" data-reset-timer>Reset</button></div><p class="sub">Keep this app open for the timer to alert you.</p></section>'}
+function timerText(){return String(Math.floor(focusSeconds/60)).padStart(2,'0')+':'+String(focusSeconds%60).padStart(2,'0')}
+render=function(){
+ baseRender();
+ if(page==='Overview'&&state.plan?.answers){
+  let a=state.plan.answers, tips={'Finding time':'Start with the smallest version of your habit.','Remembering':'Pair your habit with something you already do.','Low energy':'Choose an easy first step today.','Knowing where to start':'Pick one habit and give it two minutes.'};
+  let strip='<section class="planstrip"><div><div class="eyebrow">YOUR DAILY PLAN</div><b>'+esc(a.time)+' · '+esc(a.minutes)+'</b><p>'+esc(tips[a.challenge]||'Take one small step today.')+'</p><small>Motivation · '+esc(a.motivation)+'</small></div><button class="linkbtn" data-welcome>Adjust plan →</button></section>';
+  $('#content .hero')?.insertAdjacentHTML('afterend',strip);
+ }
+ if(page==='Goals')$('#content').innerHTML=goalPage();
+ if(page==='Settings')$('#content').innerHTML=settingsPage();
+ if(page==='Focus')$('#content').innerHTML=focusPage();
+ if(page==='Insights')$('#content .heading').insertAdjacentHTML('afterend', '<div class="chartslot">'+trendChart()+'</div>');
+};
+setInterval(()=>{
+ if(!focusRunning)return;
+ focusSeconds=Math.max(0,Math.ceil((focusEnd-Date.now())/1000));
+ if($('#timerFace'))$('#timerFace').textContent=timerText();
+ if(!focusSeconds){focusRunning=false;state.focusSessions=(state.focusSessions||0)+1;persist();toast('Focus session complete');navigator.vibrate?.([150,80,150]);if(page==='Focus')render()}
+},250);
+function goalModal(g=null){
+ modalMode='goal';editing=g?.id||null;$('#modalTitle').textContent=g?'Edit goal':'New future goal';
+ $('#fields').innerHTML='<label for="gName">Goal name</label><input id="gName" required maxlength="70" value="'+esc(g?.name||'')+'" placeholder="e.g. Read 12 books"><label for="gDate">Target date</label><input id="gDate" type="date" required value="'+(g?.date||shift(today(),90))+'"><div class="goalinputs"><div><label for="gTarget">Target</label><input id="gTarget" type="number" min="1" max="99999" required value="'+(g?.target||1)+'"></div><div><label for="gUnit">Unit</label><input id="gUnit" required maxlength="20" '+(g?.linkedHabit?'readonly':'')+' value="'+esc(g?.unit||'times')+'"></div></div><label for="gEmoji">Icon</label><select id="gEmoji">'+emojis.map(e=>'<option '+(e===(g?.emoji||'🎯')?'selected':'')+'>'+e+'</option>').join('')+'</select>'+(g?'<button type="button" class="danger sectiongap" data-goal-delete>Delete goal</button>':'');
+ $('#save').classList.remove('hidden');$('#save').textContent='Save goal';$('#modal').showModal();
+}
+function goalProgress(g){
+ modalMode='goal-progress';editing=g.id;$('#modalTitle').textContent='Update goal progress';
+ $('#fields').innerHTML='<label for="gCurrent">'+esc(g.name)+' ('+esc(g.unit)+')</label><input type="number" id="gCurrent" min="0" max="'+g.target+'" required value="'+g.current+'">';
+ $('#save').classList.remove('hidden');$('#save').textContent='Save progress';$('#modal').showModal();
+}
+document.addEventListener('submit',e=>{
+ if(e.target!==$('#form'))return;
+ if(modalMode==='goal'){
+  let name=$('#gName').value.trim();if(!name){toast('Enter a goal name');return}
+  let data={name,date:$('#gDate').value,target:+$('#gTarget').value,unit:$('#gUnit').value.trim()||'times',emoji:$('#gEmoji').value,tone:'#c2db69'};
+  state.goals||=[];if(editing){let g=state.goals.find(x=>x.id===editing);Object.assign(g,data,{current:Math.min(g.current,data.target)})}else state.goals.push({...data,id:uid(),current:0});
+  persist();closeModal();render();toast('Goal saved')
+ }
+ if(modalMode==='goal-progress'){
+  let g=(state.goals||[]).find(x=>x.id===editing);if(g){g.current=+$('#gCurrent').value;persist();closeModal();render();toast('Goal progress saved')}
+ }
+});
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-goal-new'))goalModal();
+ if(b.dataset.goalEdit){let g=(state.goals||[]).find(x=>x.id===b.dataset.goalEdit);if(g)goalModal(g)}
+ if(b.dataset.goalLog){let g=(state.goals||[]).find(x=>x.id===b.dataset.goalLog);if(g)goalProgress(g)}
+ if(b.hasAttribute('data-goal-delete')&&confirm('Delete this future goal?')){state.goals=state.goals.filter(g=>g.id!==editing);persist();closeModal();render();toast('Goal deleted')}
+ if(b.dataset.palette){state.theme=b.dataset.palette;persist();render()}
+ if(b.id==='settingsData')openModal('data');
+ if(b.id==='profileBtn'){page='Settings';$('.sidebar').classList.remove('open');render()}
+ if(b.hasAttribute('data-account'))accountDialog();
+ if(b.hasAttribute('data-welcome'))showWelcome(true);
+ if(b.dataset.duration){focusRunning=false;focusLength=+b.dataset.duration;focusSeconds=focusLength*60;render()}
+ if(b.hasAttribute('data-timer')){if(focusRunning){focusRunning=false}else{if(!focusSeconds)focusSeconds=focusLength*60;focusEnd=Date.now()+focusSeconds*1000;focusRunning=true}render()}
+ if(b.hasAttribute('data-reset-timer')){focusRunning=false;focusSeconds=focusLength*60;render()}
+ if(b.dataset.page){window.scrollTo({top:0,behavior:state.reduceMotion?'instant':'smooth'})}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='chartRange'){chartRange=+e.target.value;render()}
+ if(e.target.id==='reduceMotion'){state.reduceMotion=e.target.checked;persist();render()}
+});
+function readProfiles(){try{return JSON.parse(localStorage.getItem('habitloom-profiles')||'[]')}catch{return []}}
+function currentProfile(){let id=localStorage.getItem('habitloom-active');return readProfiles().find(p=>p.id===id)||null}
+function writeProfiles(a){localStorage.setItem('habitloom-profiles',JSON.stringify(a))}
+function hex(bytes){return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')}
+async function pinHash(pin,salt){
+ if(!globalThis.crypto?.subtle){if(typeof HabitloomCrypto!=='undefined')return HabitloomCrypto.derivePin(pin,salt);throw Error('PIN sign-in is unavailable in this browser.')}
+ let key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
+ let bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:Uint8Array.from(salt.match(/../g),x=>parseInt(x,16)),iterations:210000,hash:'SHA-256'},key,256);
+ return hex(new Uint8Array(bits));
+}
+function loadWorkspace(key){
+ storage=key;
+ try{state=JSON.parse(localStorage.getItem(key))||(key==='habitloom-v1'?initial():{version:1,habits:[],logs:{},journal:{},goals:[],theme:'dark',sample:false})}catch{state={version:1,habits:[],logs:{},journal:{},goals:[],theme:'dark',sample:false}}
+ focusRunning=false;focusSeconds=focusLength*60;page='Overview';selected=today();weekOffset=0;persist();render();
+}
+const accountEl=document.createElement('dialog');accountEl.id='accountDialog';document.body.append(accountEl);
+function accountDialog(locked=false){
+ let profiles=readProfiles(),profile=currentProfile();
+ accountEl.innerHTML='<div class="modalhead"><h2>'+(locked?'Unlock Habitloom':'Local profile')+'</h2>'+(!locked?'<button class="iconbtn" data-account-close aria-label="Close">×</button>':'')+'</div><p class="sub">Sign in with a PIN on this device. Profiles are local and do not sync between devices.</p>'+
+ (profile&&!locked?'<div class="stack sectiongap"><button class="secondary" data-lock>Lock profile</button><button class="secondary" data-signout>Sign out to guest</button></div>':
+ '<form id="accountForm"><label for="accountMode">Action</label><select id="accountMode">'+(profiles.length?'<option value="login">Sign in</option>':'')+(!locked?'<option value="create">Create profile</option>':'')+'</select><div id="accountFields"></div><p id="accountError" role="alert" class="danger"></p><div class="actions"><button class="primary" type="submit">Continue</button></div></form>'+(locked?'<button class="linkbtn sectiongap" data-signout>Continue as guest</button>':''));
+ if(!profile||locked){
+  let mode=$('#accountMode');
+  function fields(){
+   $('#accountFields').innerHTML=(mode.value==='login'?'<label for="profileSelect">Profile</label><select id="profileSelect">'+profiles.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')+'</select>':'<label for="profileName">Your name</label><input id="profileName" required maxlength="32" autocomplete="nickname">')+'<label for="profilePin">PIN (4–12 digits)</label><input id="profilePin" type="password" inputmode="numeric" pattern="[0-9]{4,12}" minlength="4" maxlength="12" required autocomplete="off">'+(mode.value==='create'?'<label class="checkline"><input id="copyWorkspace" type="checkbox" checked> Copy current workspace to this profile</label>':'');
+  }
+  mode.addEventListener('change',fields);fields();
+  $('#accountForm').addEventListener('submit',async e=>{
+   e.preventDefault();let error=$('#accountError'),btn=e.target.querySelector('[type=submit]');btn.disabled=true;error.textContent='';
+   try{
+    let pin=$('#profilePin').value;
+    if(mode.value==='create'){
+     let name=$('#profileName').value.trim();if(!name)throw Error('Enter your name.');
+     if(readProfiles().some(p=>p.name.toLowerCase()===name.toLowerCase()))throw Error('That profile name already exists.');
+     let id=uid(),salt=hex(crypto.getRandomValues(new Uint8Array(16))),hash=await pinHash(pin,salt);
+     let copy=$('#copyWorkspace').checked?JSON.parse(JSON.stringify(state)):{version:1,habits:[],logs:{},journal:{},goals:[],theme:state.theme,sample:false};
+     writeProfiles([...readProfiles(),{id,name,salt,hash}]);localStorage.setItem('habitloom-profile-'+id,JSON.stringify(copy));
+     localStorage.setItem('habitloom-active',id);sessionStorage.setItem('habitloom-unlocked',id);loadWorkspace('habitloom-profile-'+id);
+    }else{
+     let p=readProfiles().find(x=>x.id===$('#profileSelect').value);
+     if(!p||await pinHash(pin,p.salt)!==p.hash)throw Error('Incorrect PIN.');
+     localStorage.setItem('habitloom-active',p.id);sessionStorage.setItem('habitloom-unlocked',p.id);loadWorkspace('habitloom-profile-'+p.id);
+    }
+    accountEl.close();document.body.classList.remove('locked');render();toast('Profile unlocked');launchGuide();
+   }catch(err){error.textContent=err.message||'Unable to sign in.'}finally{btn.disabled=false}
+  });
+ }
+ if(!accountEl.open)accountEl.showModal();
+ if(locked)accountEl.addEventListener('cancel',preventUnlock,{once:true});
+}
+function preventUnlock(e){e.preventDefault();accountDialog(true)}
+accountEl.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-account-close'))accountEl.close();
+ if(b.hasAttribute('data-lock')){sessionStorage.removeItem('habitloom-unlocked');accountEl.close();document.body.classList.add('locked');accountDialog(true)}
+ if(b.hasAttribute('data-signout')){
+  localStorage.removeItem('habitloom-active');sessionStorage.removeItem('habitloom-unlocked');accountEl.close();document.body.classList.remove('locked');loadWorkspace('habitloom-v1');toast('Guest workspace opened');launchGuide();
+ }
+});
+const welcomeEl=document.createElement('dialog');welcomeEl.id='welcome';document.body.append(welcomeEl);
+let guideStep=0,chosenPacks=new Set(),guideReplay=false;
+let guideAnswers={};
+const guideQuestions=[
+ {key:'motivation',title:'Why do you want to build habits?',hint:'Choose the reason that feels most meaningful.',options:[['🌱','Feel healthier'],['🧠','Improve focus'],['🏆','Reach a personal goal'],['✨','Feel more consistent']]},
+ {key:'challenge',title:'What usually gets in your way?',hint:'Your answer helps shape your daily encouragement.',options:[['⏳','Finding time'],['🔔','Remembering'],['🔋','Low energy'],['🧭','Knowing where to start']]},
+ {key:'time',title:'When do you prefer to practice?',hint:'We’ll show your preferred time in your daily plan.',options:[['🌅','Morning'],['☀️','Afternoon'],['🌙','Evening'],['🌀','Whenever']]},
+ {key:'minutes',title:'How much time can you start with?',hint:'Pick a realistic daily time budget for your routines.',options:[['🌱','5 minutes'],['⚡','10 minutes'],['🎯','20 minutes'],['🚀','30 minutes']]},
+ {key:'schedule',title:'Which days work best?',hint:'This schedule applies to the habits you add in setup.',options:[['📅','Every day'],['💼','Weekdays'],['☀️','Weekends'],['🌿','Mon, Wed, Fri']]},
+ {key:'horizon',title:'When would you like to reach your target?',hint:'This sets the target date for your new linked goals.',options:[['🌱','14 days'],['📆','30 days'],['🎯','60 days'],['🏆','90 days']]},
+ {key:'vision',title:'What would success look like?',hint:'Optional. Add a personal milestone to your goals.',options:[]},
+ {key:'theme',title:'Choose your theme',hint:'You can change your look anytime in Settings.',options:[]}
+];
+const defaultAnswers=()=>({motivation:'Feel more consistent',challenge:'Finding time',time:'Morning',minutes:'10 minutes',schedule:'Every day',horizon:'30 days',vision:'',theme:state.theme||'dark'});
+const guideLast=guideQuestions.length+1;
+function showWelcome(replay=false){
+ guideReplay=replay;guideStep=0;
+ chosenPacks=new Set(replay?(state.plan?.packs||[]):[]);
+ guideAnswers={...defaultAnswers(),...(replay?state.plan?.answers||{}:{})};
+ drawWelcome();if(!welcomeEl.open)welcomeEl.showModal();
+}
+function drawWelcome(){
+ let content='';
+ if(guideStep===0){
+  content='<div class="welcomeart"><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="welcomeLogo">✳</div><span class="spark s1">✦</span><span class="spark s2">✧</span></div><div class="eyebrow">WELCOME TO HABITLOOM</div><h1>Grow at your own pace.</h1><p>Answer a few questions to create a daily plan that fits your life.</p><button class="primary wide" data-guide-next>Get started →</button>';
+ }else{
+  let q=guideQuestions[guideStep-2],isPacks=guideStep===1;
+  content='<div class="guideprogress"><i style="width:'+Math.round(guideStep/guideLast*100)+'%"></i></div><div class="eyebrow">QUESTION '+guideStep+' OF '+guideLast+'</div>';
+  if(isPacks){
+   content+='<h1>What matters to you?</h1><p>Choose any starting goals. Each adds a daily habit and a linked future goal.</p><div class="packgrid">'+packs.map((p,i)=>'<button class="pack '+(chosenPacks.has(i)?'chosen':'')+'" data-pack="'+i+'" aria-pressed="'+chosenPacks.has(i)+'"><span>'+p.emoji+'</span><b>'+p.name+'</b><small>'+(chosenPacks.has(i)?'Selected':'Add routine')+'</small></button>').join('')+'</div>';
+  }else if(q.key==='theme'){
+   content+='<h1>'+q.title+'</h1><p>'+q.hint+'</p><div class="palettegrid guidepalette">'+palettes.map(([id,label,a,b])=>'<button class="palette '+(guideAnswers.theme===id?'chosen':'')+'" data-guide-theme="'+id+'" aria-pressed="'+(guideAnswers.theme===id)+'"><span style="background:'+b+'"><i style="background:'+a+'"></i></span>'+label+'</button>').join('')+'</div>';
+  }else if(q.key==='vision'){
+   content+='<h1>'+q.title+'</h1><p>'+q.hint+'</p><textarea id="guideVision" maxlength="70" rows="3" placeholder="e.g. Finish my first 5K">'+esc(guideAnswers.vision)+'</textarea>';
+  }else{
+   content+='<h1>'+q.title+'</h1><p>'+q.hint+'</p><div class="answerlist">'+q.options.map(([emoji,label],i)=>'<button class="answer '+(guideAnswers[q.key]===label?'chosen':'')+'" data-answer="'+i+'" aria-pressed="'+(guideAnswers[q.key]===label)+'"><span>'+emoji+'</span><b>'+label+'</b><i>'+(guideAnswers[q.key]===label?'✓':'')+'</i></button>').join('')+'</div>';
+  }
+  content+=guideStep===guideLast?'<button class="primary wide" data-guide-finish>Finish setup ✦</button>':'<button class="primary wide" data-guide-next>Continue →</button>';
+ }
+ welcomeEl.innerHTML='<div class="guidebody">'+content+'<div class="guidefoot">'+(guideStep>0?'<button class="linkbtn" data-guide-back>← Back</button>':'<span></span>')+'<span class="guidecount">'+(guideStep?guideStep+' / '+guideLast:'')+'</span><button class="linkbtn" data-guide-skip>Skip setup</button></div></div>';
+}
+function finishGuide(apply){
+ if(apply){
+  if(chosenPacks.size){
+   if(state.sample&&!guideReplay){state.habits=state.habits.filter(h=>!h.sample);Object.keys(state.logs).forEach(k=>{if(!state.habits.some(h=>k.startsWith(h.id+'|')))delete state.logs[k]});state.sample=false}
+   state.goals||=[];
+   const days={'Every day':[0,1,2,3,4,5,6],'Weekdays':[1,2,3,4,5],'Weekends':[0,6],'Mon, Wed, Fri':[1,3,5]}[guideAnswers.schedule]||[0,1,2,3,4,5,6];
+   let horizon=parseInt(guideAnswers.horizon)||30;
+   chosenPacks.forEach(i=>{
+    let p=packs[i],[name,emoji,goal,unit]=p.habit;
+    let h=state.habits.find(h=>h.name===name&&!h.sample);
+    if(!h){h={id:uid(),name,emoji,goal,unit,tone:tones[i],days:[...days],start:today()};state.habits.push(h)}
+    let target=Array.from({length:horizon},(_,j)=>shift(today(),j)).filter(k=>h.days.includes(parse(k).getDay())).length||1;
+    if(!state.goals.some(g=>g.linkedHabit===h.id))state.goals.push({id:uid(),name:p.goal,emoji,tone:tones[i],target,current:0,unit:'days',date:shift(today(),horizon-1),linkedHabit:h.id,start:today()});
+   });
+  }
+  state.goals||=[];
+  let vision=guideAnswers.vision.trim();
+  if(vision&&!state.goals.some(g=>g.name===vision))state.goals.push({id:uid(),name:vision,emoji:'🎯',tone:'#c2db69',target:1,current:0,unit:'milestone',date:shift(today(),parseInt(guideAnswers.horizon)||30)});
+  state.theme=guideAnswers.theme;
+  state.plan={answers:{...guideAnswers},packs:[...chosenPacks]};
+ }
+ state.onboarded=true;state.planPrompted=true;persist();welcomeEl.close();render();
+}
+welcomeEl.addEventListener('cancel',e=>{e.preventDefault();finishGuide(false)});
+welcomeEl.addEventListener('input',e=>{if(e.target.id==='guideVision')guideAnswers.vision=e.target.value});
+welcomeEl.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pack!==undefined){let i=+b.dataset.pack;chosenPacks.has(i)?chosenPacks.delete(i):chosenPacks.add(i);drawWelcome()}
+ if(b.dataset.answer!==undefined){let q=guideQuestions[guideStep-2];guideAnswers[q.key]=q.options[+b.dataset.answer][1];drawWelcome()}
+ if(b.dataset.guideTheme){guideAnswers.theme=b.dataset.guideTheme;drawWelcome()}
+ if(b.hasAttribute('data-guide-next')){guideStep=Math.min(guideLast,guideStep+1);drawWelcome()}
+ if(b.hasAttribute('data-guide-back')){guideStep=Math.max(0,guideStep-1);drawWelcome()}
+ if(b.hasAttribute('data-guide-finish'))finishGuide(true);
+ if(b.hasAttribute('data-guide-skip'))finishGuide(false);
+});
+function launchGuide(){
+ if(!state.onboarded)showWelcome();
+ else if(!state.plan&&!state.planPrompted){state.planPrompted=true;persist();showWelcome(true)}
+}
+const originalGoalPage=goalPage;
+goalPage=function(){
+ for(let g of state.goals||[]){
+  if(g.linkedHabit){
+   let h=state.habits.find(h=>h.id===g.linkedHabit);
+   g.current=h?Object.keys(state.logs).filter(k=>k.startsWith(h.id+'|')&&k.slice(h.id.length+1)>=(g.start||h.start)&&k.slice(h.id.length+1)<=g.date&&done(h,k.slice(h.id.length+1))&&scheduled(h,k.slice(h.id.length+1))).length:0;
+   g.current=Math.min(g.target,g.current);
+  }
+ }
+ return originalGoalPage().replace(/<button class="secondary sectiongap" data-goal-log="([^"]+)">Update progress<\/button>/g,(m,id)=>(state.goals||[]).find(g=>g.id===id)?.linkedHabit?'<p class="range sectiongap">↗ Updates from your linked habit</p>':m);
+};
+let activeId=localStorage.getItem('habitloom-active');
+if(activeId&&sessionStorage.getItem('habitloom-unlocked')!==activeId&&currentProfile()){
+ document.body.classList.add('locked');accountDialog(true);
+}
+render();
+const splash=document.createElement('div');splash.className='launch-splash';splash.setAttribute('aria-hidden','true');splash.innerHTML='<div class="welcomeLogo">✳</div><span>habitloom.</span>';
+function startExperience(){if(!(activeId&&sessionStorage.getItem('habitloom-unlocked')!==activeId&&currentProfile()))launchGuide()}
+if(!state.reduceMotion&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.body.classList.contains('locked')){
+ document.body.append(splash);setTimeout(()=>{splash.remove();startExperience()},950)
+}else startExperience();
+if('serviceWorker' in navigator&&location.protocol!=='file:'&&!window.Capacitor?.isNativePlatform?.()){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+
+async function nativeExport(){
+ try{
+  const plugins=window.Capacitor?.Plugins;
+  if(!plugins?.Filesystem||!plugins?.Share)throw Error('Sharing is unavailable on this device.');
+  let file=await plugins.Filesystem.writeFile({path:'habitloom-backup-'+today()+'.json',data:JSON.stringify(state,null,2),directory:'CACHE',encoding:'utf8'});
+  await plugins.Share.share({title:'Habitloom backup',url:file.uri,dialogTitle:'Save or share backup'});
+ }catch(err){if(!String(err.message).toLowerCase().includes('cancel'))toast(err.message||'Unable to share backup')}
+}
+</script><script>/* Home summary and opt-in daily reminders. */
+const previousStudioRender=render;
+const nativePlatform=window.Capacitor?.getPlatform?.()||'web';
+const summaryPlugin=nativePlatform==='android'?window.Capacitor?.registerPlugin?.('HabitSummary'):null;
+const notifications=nativePlatform!=='web'?window.Capacitor?.registerPlugin?.('LocalNotifications'):null;
+let lastWidgetSnapshot='';
+function dayStreak(){
+ let last=today();
+ if(!stats(last).count)last=shift(last,-1);
+ if(!stats(last).count)return {count:0,last:null};
+ let n=0,k=last;
+ while(n<3660&&stats(k).count){n++;k=shift(k,-1)}
+ return {count:n,last};
+}
+function homeSummary(){
+ const date=today(),st=stats(date),streakInfo=dayStreak();
+ const days=Array.from({length:7},(_,i)=>{let k=shift(date,i-6),s=stats(k);return {date:k,complete:s.count,total:s.total}});
+ return {date,complete:st.count,total:st.total,streak:streakInfo.count,lastActive:streakInfo.last,days,
+  upcoming:Array.from({length:7},(_,i)=>{let k=shift(date,i+1);return {date:k,total:active(k).length,complete:0}})};
+}
+function homeBanner(s){
+ let pct=s.total?Math.round(s.complete/s.total*100):0;
+ let coords=s.days.map((d,i)=>[8+i*32,60-(d.total?d.complete/d.total:0)*46]);
+ let line='M'+coords[0].join(' ');
+ for(let i=1;i<coords.length;i++){let [x0,y0]=coords[i-1],[x1,y1]=coords[i],m=(x0+x1)/2;line+=' C'+m+' '+y0+' '+m+' '+y1+' '+x1+' '+y1}
+ return '<section class="homebanner hero" aria-label="Today’s progress summary"><div class="bannerintro"><div class="eyebrow">TODAY AT A GLANCE</div><h2>Your progress</h2><p>'+s.complete+' of '+s.total+' habits complete</p><div class="bannermetrics"><div><b>'+pct+'%</b><span>Daily progress</span></div><div><b>🔥 '+s.streak+'</b><span>Day streak</span></div></div></div><div class="bannerchart"><div class="eyebrow">LAST 7 DAYS</div><svg viewBox="0 0 208 70" role="img" aria-label="Seven-day completion chart"><defs><linearGradient id="bannerFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9e66d" stop-opacity=".35"/><stop offset="1" stop-color="#b9e66d" stop-opacity="0"/></linearGradient></defs><path d="M8 14H200 M8 37H200 M8 60H200" stroke="#b9e66d" stroke-opacity=".18" stroke-dasharray="3 4"/><path d="'+line+' L200 60 L8 60 Z" fill="url(#bannerFill)"/><path d="'+line+'" stroke="#b9e66d" stroke-width="2.5" stroke-linecap="round" fill="none" pathLength="1" class="chartline"/><circle cx="200" cy="'+coords[6][1]+'" r="3.5" fill="#b9e66d"/></svg><div class="bannerlabels">'+s.days.map((d,i)=>'<span title="'+d.date+'">'+(i===6?'Now':fmt(d.date,{weekday:'narrow'}))+'</span>').join('')+'</div></div></section>';
+}
+function reminderPrefs(){
+ try{let r=JSON.parse(localStorage.getItem('habitloom-reminder')||'{}');return {enabled:!!r.enabled,time:/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time)?r.time:'20:00',last:r.last||null}}catch{return {enabled:false,time:'20:00',last:null}}
+}
+function saveReminder(r){localStorage.setItem('habitloom-reminder',JSON.stringify(r))}
+function reminderPanel(){
+ let r=reminderPrefs();
+ return '<section class="panel"><div class="eyebrow">DAILY CHECK-IN</div><h2 style="margin:6px 0 10px">Reminders</h2><p class="sub">'+(notifications?'Receive a daily notification on this device. Delivery time may vary with device settings.':'Reminders work while this web app is open. Browser notifications require permission.')+'</p><label class="settingrow"><span><b>Daily reminder</b><small>Choose a time that works for you</small></span><input id="reminderEnabled" type="checkbox" '+(r.enabled?'checked':'')+'></label><label for="reminderTime" class="reminderlabel">Reminder time</label><input type="time" id="reminderTime" required value="'+r.time+'"><div class="actions reminderactions"><button class="secondary" data-reminder-test>Test reminder</button><button class="primary" data-reminder-save>Save reminder</button></div><p id="reminderStatus" class="range" role="status"></p></section>';
+}
+async function setReminder(){
+ let enabled=$('#reminderEnabled').checked,time=$('#reminderTime').value;
+ if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)){$('#reminderStatus').textContent='Choose a valid time.';return}
+ let btn=$('[data-reminder-save]');btn.disabled=true;
+ try{
+  if(notifications){
+   if(enabled){
+    let p=await notifications.checkPermissions();
+    if(p.display!=='granted')p=await notifications.requestPermissions();
+    if(p.display!=='granted')throw Error('Notification permission was not granted. Enable it in device settings.');
+    let [hour,minute]=time.split(':').map(Number);
+    await notifications.schedule({notifications:[{id:3101,title:'Habitloom check-in',body:'Take a moment to check in on your daily habits.',schedule:{on:{hour,minute,second:0},repeats:true,allowWhileIdle:true}}]});
+   }else await notifications.cancel({notifications:[{id:3101}]});
+  }else if(enabled&&'Notification' in window&&Notification.permission==='default'){
+   await Notification.requestPermission();
+  }
+  saveReminder({enabled,time,last:null});$('#reminderStatus').textContent=enabled?'Daily reminder saved for '+time+'.':'Daily reminder turned off.';toast('Reminder settings saved');
+ }catch(e){$('#reminderStatus').textContent=e.message||'Could not save reminder.'}
+ finally{btn.disabled=false}
+}
+async function testReminder(){
+ let status=$('#reminderStatus');
+ try{
+  if(notifications){
+   let p=await notifications.checkPermissions();if(p.display!=='granted')p=await notifications.requestPermissions();
+   if(p.display!=='granted')throw Error('Notification permission was not granted.');
+   await notifications.schedule({notifications:[{id:3102,title:'Habitloom test',body:'Your reminder is working.',schedule:{at:new Date(Date.now()+2000)}}]});
+   status.textContent='Test notification scheduled.';
+  }else if('Notification' in window&&Notification.permission==='granted'){
+   new Notification('Habitloom test',{body:'Your reminder is working.'});status.textContent='Test notification sent.';
+  }else{toast('Habitloom test reminder');status.textContent='In-app reminder shown.'}
+ }catch(e){status.textContent=e.message||'Could not send test reminder.'}
+}
+function checkWebReminder(){
+ if(notifications)return;
+ let r=reminderPrefs(),now=new Date(),[hour,minute]=r.time.split(':').map(Number);
+ if(!r.enabled||r.last===today()||now.getHours()!==hour||now.getMinutes()!==minute)return;
+ r.last=today();saveReminder(r);
+ if('Notification' in window&&Notification.permission==='granted'){
+  try{new Notification('Habitloom check-in',{body:'Take a moment to check in on your daily habits.'});return}catch{}
+ }
+ toast('Time for your daily habit check-in');
+}
+function publishWidget(s){
+ if(!summaryPlugin)return;
+ let payload=JSON.stringify(s);if(payload===lastWidgetSnapshot)return;
+ lastWidgetSnapshot=payload;
+ summaryPlugin.update({snapshot:payload}).catch(()=>{lastWidgetSnapshot=''});
+}
+render=function(){
+ previousStudioRender();
+ let summary=homeSummary();
+ if(page==='Overview'){
+  let hero=$('#content .hero');if(hero)hero.outerHTML=homeBanner(summary);
+ }
+ if(page==='Settings')$('#content .settingsgrid')?.insertAdjacentHTML('beforeend',reminderPanel());
+ publishWidget(document.body.classList.contains('locked')?{date:'',days:[],upcoming:[],streak:0,lastActive:null}:summary);
+};
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-reminder-save'))setReminder();
+ if(b.hasAttribute('data-reminder-test'))testReminder();
+ if(b.hasAttribute('data-lock'))publishWidget({date:'',days:[],upcoming:[],streak:0,lastActive:null});
+});
+setInterval(checkWebReminder,30000);
+render();
+</script></body></html>
